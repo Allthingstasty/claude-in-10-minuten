@@ -1,0 +1,40 @@
+{
+ "news": [
+  {
+   "id": "2026-12-08-projecten",
+   "date": "2026-12-08",
+   "title": "Projecten (Beta): één chat die het werk verdeelt",
+   "visual": {
+    "type": "hub",
+    "c": "Coördinator",
+    "spokes": [
+     "Thread 1",
+     "Thread 2",
+     "Thread 3",
+     "Geheugen",
+     "Instructies",
+     "Bestanden"
+    ]
+   },
+   "simple": "Een Project was eerst een map met losse chats. Nu heeft elk Project één hoofdchat, de coördinator. Jij vertelt daar wat je wilt, en Claude verdeelt het werk over aparte threads die tegelijk lopen. Net als een projectleider die taken uitzet bij collega's en je laat weten wanneer iets klaar is of op jou wacht.",
+   "tech": "Elke nieuwe thread start met de instructies van het project; cloud-threads gebruiken ook het gedeelde projectgeheugen en werken door als je laptop dicht is. Een overzicht toont welke threads klaar zijn en welke op jou wachten. Projecten draaien op web, desktop en mobiel. Bestaande projecten heten nu 'classic projects' en blijven werken. Op Team-plannen gaat de functie op 9 december standaard aan, op Enterprise zet een eigenaar hem zelf aan. Let op: projecten verbruiken je limiet sneller, omdat elke thread een volledige sessie is.",
+   "use": "Zet één Project op per doel (bijvoorbeeld 'Marketing Q1') en geef het duidelijke instructies; laat Claude daarna zelf het werk opdelen in threads.",
+   "src": {
+    "label": "Anthropic: Claude projects are now in beta on Team and Enterprise plans",
+    "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+   }
+  }
+ ],
+ "thoughts": [
+  {
+   "date": "2026-12-08",
+   "q": "Als uitvoeren bijna gratis wordt, wat wordt dan schaars?",
+   "insight": [
+    "Elke technologische sprong maakt iets goedkoop en daardoor iets anders waardevol. De drukpers maakte kopiëren goedkoop, en daarmee werd aandacht schaars. AI maakt uitvoering goedkoop: een tekst, een analyse, een app.",
+    "Wat overblijft als schaarste is wat niet uit een model komt: weten welke vraag ertoe doet, smaak om goed van middelmatig te onderscheiden, en vertrouwen van mensen die jou kennen. Het verschil tussen ondernemers verschuift van wie het hardst werkt naar wie het scherpst kiest."
+   ],
+   "you": "Voor jou: welk deel van je bedrijf blijft waardevol als je concurrent morgen dezelfde AI heeft?"
+  }
+ ],
+ "lessons": []
+}

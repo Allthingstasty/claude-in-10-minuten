@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude in 10 minuten</title>
+<meta name="claude:search" content="Een leerapp voor de telefoon over Claude en AI: zes niveaus met 36 lessen van tien minuten, van taalmodel tot agents. Elke les heeft een tekening, een simpele en een technische uitleg, een opdracht met prompt om te kopiëren en een toetsvraag. Daarnaast dagelijks nieuws over Claude, en een dagelijkse denkvraag over de toekomst van AI waarop je kunt reageren. Rustig en sober: wit, donkerblauw en een gele markering voor wat telt.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef2f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Claude 10">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* IDEE een bouwtekening: elke les is een genummerde tekening (FIG 1.3) op ruitjespapier.
+   KLEUR papier, inkt (marine), tekenlijn (kobalt), wassing (lichtblauw), markeerstift (geel) voor het ene ding dat telt.
+   TYPE Bricolage Grotesque voor koppen, IBM Plex Sans voor tekst, IBM Plex Mono voor maten en labels.
+   LAYOUT een telefoonkolom (max 540px), drie woorden onderin, geen iconen. */
+:root{
+  color-scheme:light;
+  --paper:#eef2f7;--card:#ffffff;--ink:#0e2440;--mute:#55677e;--line:#cdd7e3;
+  --draw:#1b56c9;--wash:#dfe9fb;--mark:#ffd84a;--mark-ink:#2e2500;
+  --good:#16794f;--good-bg:#dcf3e7;--bad:#c2372f;--bad-bg:#fbe3e0;
+  --grid:rgba(27,86,201,.09);
+  --f-d:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-b:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --paper:#0a1930;--card:#102445;--ink:#e9f0fb;--mute:#9bb0cd;--line:#27406a;
+  --draw:#86b3ff;--wash:#19335f;--mark:#ffd84a;--mark-ink:#2e2500;
+  --good:#6fd6a6;--good-bg:#113a2c;--bad:#ff8f86;--bad-bg:#43201f;
+  --grid:rgba(134,179,255,.10);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0a1930;--card:#102445;--ink:#e9f0fb;--mute:#9bb0cd;--line:#27406a;
+  --draw:#86b3ff;--wash:#19335f;--mark:#ffd84a;--mark-ink:#2e2500;
+  --good:#6fd6a6;--good-bg:#113a2c;--bad:#ff8f86;--bad-bg:#43201f;
+  --grid:rgba(134,179,255,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f-b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--draw)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.mono{font:500 12px/1.3 var(--f-m);letter-spacing:.06em;text-transform:uppercase}
+#app{display:flex;flex-direction:column;height:100%;max-width:540px;margin:0 auto}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+.hd{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 4px}
+.hd .mono{color:var(--draw)}
+.hd h1{font-size:34px;font-weight:800}
+.hd.sm h1{font-size:30px}
+.hd .k{margin-top:10px;color:var(--mute);font-size:16px}
+.back{border:0;background:none;padding:0;min-height:40px;color:var(--draw);font-weight:600;display:block}
+.pad{padding:20px;display:flex;flex-direction:column;gap:20px}
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button{border:0;background:none;height:58px;font:600 16px var(--f-d);color:var(--mute)}
+nav.tabs button[aria-current="true"]{color:var(--ink)}
+nav.tabs button span{padding:4px 2px;background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-size:0 40%;background-position:0 85%}
+nav.tabs button[aria-current="true"] span{background-size:100% 40%}
+/* voortgang */
+.ticks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.ticks div{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.ticks i{height:10px;border:1.5px solid var(--draw);border-radius:2px}
+.ticks i.on{background:var(--draw)}
+.ticks i.new{background:var(--mark);border-color:var(--mark)}
+/* kaarten en knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font:600 16px var(--f-b);text-decoration:none}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.wide{width:100%;min-height:54px;font-size:17px}
+.btn.mark{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.today{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);padding:18px;}
+.today .mono{color:var(--draw)}
+.today h2{font-size:26px;font-weight:700;margin:0 0 14px}
+.today p{color:var(--mute);font-size:16px;margin-bottom:16px}
+.lv{border:1.5px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.lv.cur{border-color:var(--draw)}
+.lvh{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 16px;min-height:56px}
+.lvh .mono{color:var(--mute)}
+.lvh b{font:800 24px var(--f-d);color:var(--draw);line-height:1}
+.lvh h3{font-size:18px;font-weight:700}
+.lvh small{display:block;color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
+.dots{display:flex;gap:3px}
+.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--draw)}
+.dots i.on{background:var(--draw)}
+.ls{border-top:1.5px solid var(--line);display:flex;flex-direction:column}
+.l{display:grid;grid-template-columns:38px 1fr 18px;gap:12px;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:10px 16px;min-height:50px;font-size:16px}
+.l:last-child{border-bottom:0}
+.l .mono{color:var(--mute)}
+.l i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line)}
+.l.done i{background:var(--draw);border-color:var(--draw)}
+.l.nx span:nth-child(2){background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 85%/100% 38%;justify-self:start;font-weight:600}
+.l em{font:500 11px var(--f-m);font-style:normal;color:var(--mark-ink);background:var(--mark);padding:1px 5px;border-radius:3px;margin-left:6px}
+/* les */
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;font:600 15px var(--f-b);color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.txt{font-size:18px;line-height:1.6}
+.lab{font:700 18px var(--f-d)}
+.sec{display:flex;flex-direction:column;gap:12px}
+.task{display:flex;flex-direction:column;gap:12px}
+.task .pr{font:400 15px/1.5 var(--f-m);background:var(--wash);border-left:4px solid var(--draw);border-radius:4px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.qq{font-weight:600;font-size:18px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:12px 14px;min-height:50px;font-size:16px}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.why{font-size:15px;color:var(--mute)}
+.src{font-size:14px;color:var(--mute)}
+.note{color:var(--mute);font-size:15px}
+/* tekeningen */
+.fig{border:1.5px solid var(--line);border-radius:8px;background-color:var(--card);padding:14px}
+.fig .cap{margin-bottom:12px}
+.fig .cap b{font:600 12px var(--f-m);letter-spacing:.08em;white-space:nowrap}
+.fig .cap span{font:500 14px/1.3 var(--f-b);color:var(--mute)}
+.hl{background:var(--mark)!important;color:var(--mark-ink)!important;border-color:var(--mark-ink)!important}
+.fl{display:flex;flex-direction:column}
+.fl .s{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:14px}
+.fl .s:last-child{padding-bottom:0}
+.fl .s::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:1.5px;background:var(--draw)}
+.fl .s:last-child::before{display:none}
+.fl .n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--draw);background:var(--card);display:grid;place-items:center;font:600 13px var(--f-m);color:var(--draw);position:relative}
+.fl .bx{border:1.5px solid var(--draw);border-radius:6px;background:var(--wash);padding:8px 12px}
+.fl .bx b{display:block;font:700 16px/1.25 var(--f-d)}
+.fl .bx span{display:block;font-size:14px;line-height:1.35;opacity:.85;margin-top:2px}
+.fl .lp{margin:10px 0 0 40px;font:500 12px var(--f-m);color:var(--draw)}
+.br{display:flex;flex-direction:column;gap:10px}
+.br .pre{font:700 19px/1.25 var(--f-d)}
+.br .b{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.br .b div{height:20px;border:1.5px solid var(--draw);border-radius:3px;background:var(--card);overflow:hidden}
+.br .b div i{display:block;height:100%;background:var(--draw)}
+.br .b.h div i{background:var(--mark)}
+.br .b b{font:600 13px var(--f-m);white-space:nowrap}
+.tk{display:flex;flex-direction:column;gap:14px}
+.tk small{display:block;font:500 12px var(--f-m);color:var(--mute);margin-bottom:6px}
+.tk span{display:inline-block;padding:3px 7px;margin:0 4px 6px 0;border:1.5px dashed var(--draw);border-radius:4px;font:500 15px var(--f-m);background:var(--wash);white-space:pre}
+.tk span:nth-child(3n){background:var(--mark);color:var(--mark-ink);border-color:var(--mark-ink)}
+.sk .bar{display:flex;height:54px;border:1.5px solid var(--draw);border-radius:4px;overflow:hidden}
+.sk .bar i{display:block;height:100%;border-right:1.5px solid var(--draw)}
+.sk .bar i:last-child{border-right:0}
+.sk .ends{display:flex;justify-content:space-between;font:500 12px var(--f-m);color:var(--mute);margin-top:6px}
+.sk .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:6px 12px;margin-top:12px;font-size:14px}
+.sk .lg span{display:flex;gap:8px;align-items:center}
+.sk .lg i{flex:none;width:14px;height:14px;border:1.5px solid var(--draw);border-radius:3px}
+.c0{background:var(--draw)}.c1{background:var(--mark)}.c2{background:var(--wash)}.c3{background:repeating-linear-gradient(45deg,var(--draw) 0 2px,transparent 2px 6px)}.c4{background:transparent}
+.cp{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.cp>div{border:1.5px solid var(--draw);border-radius:6px;padding:12px;background:var(--wash)}
+.cp>div+div{background:var(--mark);color:var(--mark-ink);border-color:var(--mark-ink)}
+.cp b{display:block;font:700 16px/1.2 var(--f-d);margin-bottom:8px}
+.cp ul{margin:0;padding-left:16px;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:5px}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font:500 12px var(--f-m);fill:var(--ink)}
+.ly{display:flex;flex-direction:column;gap:6px}
+.ly div{border:1.5px solid var(--draw);border-radius:6px;background:var(--wash);padding:10px 12px;display:grid;grid-template-columns:minmax(0,9em) 1fr;gap:10px;align-items:center}
+.ly b{font:700 16px/1.2 var(--f-d)}
+.ly span{font-size:14px;line-height:1.35}
+.tr .root{border:1.5px solid var(--mark-ink);background:var(--mark);color:var(--mark-ink);border-radius:6px;padding:8px 12px;text-align:center;width:max-content;max-width:100%;margin:0 auto}
+.tr .stem{width:1.5px;height:14px;background:var(--draw);margin:0 auto}
+.tr .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;border-top:1.5px solid var(--draw);padding-top:12px}
+.tr .kids div{border:1.5px solid var(--draw);border-radius:6px;background:var(--wash);padding:8px;text-align:center;position:relative}
+.tr .kids div::before{content:"";position:absolute;left:50%;top:-13.5px;width:1.5px;height:12px;background:var(--draw)}
+.tr b{display:block;font:700 15px/1.2 var(--f-d)}
+.tr span{display:block;font-size:13px;line-height:1.3;margin-top:3px}
+.sp{display:flex;flex-direction:column;gap:6px}
+.sp div{border:1.5px solid var(--draw);border-radius:6px;background:var(--wash);padding:8px 12px}
+.sp b{font:700 16px/1.2 var(--f-d);display:block}
+.sp span{font-size:14px;line-height:1.3}
+.an{display:flex;flex-direction:column;gap:8px}
+.an div{display:grid;grid-template-columns:minmax(0,5.6em) 1fr;gap:10px;align-items:start}
+.an b{font:600 12px var(--f-m);letter-spacing:.05em;text-transform:uppercase;border:1.5px solid var(--draw);border-radius:4px;padding:4px 6px;text-align:center;color:var(--draw);background:var(--card)}
+.an div:nth-child(2) b{background:var(--mark);color:var(--mark-ink);border-color:var(--mark-ink)}
+.an div:nth-child(3) b{background:var(--draw);color:var(--card)}
+.an span{font:400 14.5px/1.45 var(--f-m);border-left:1.5px solid var(--draw);padding-left:10px}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;position:relative;padding-top:4px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:12px;height:1.5px;background:var(--draw)}
+.tl div{position:relative;padding:28px 6px 0 0}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--draw);background:var(--card)}
+.tl div.h::before{background:var(--mark);border-color:var(--mark-ink)}
+.tl b{display:block;font:700 15px/1.2 var(--f-d)}
+.tl span{display:block;font-size:13px;line-height:1.3;margin-top:3px;color:var(--mute)}
+.cy ol{margin:10px 0 0;padding-left:22px;font-size:15px;line-height:1.4;display:flex;flex-direction:column;gap:4px}
+.cy ol li::marker{font:600 13px var(--f-m);color:var(--draw)}
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:stretch}
+.mx .ax{font:500 11px/1.2 var(--f-m);color:var(--mute);display:grid;place-items:center;text-align:center}
+.mx .ay{writing-mode:vertical-rl;transform:rotate(180deg)}
+.mx .c{border:1.5px solid var(--draw);border-radius:6px;background:var(--wash);padding:10px;font-size:14px;line-height:1.3;min-height:70px;display:grid;place-items:center;text-align:center}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch div{max-width:86%;border:1.5px solid var(--draw);border-radius:10px;padding:8px 12px;font-size:14.5px;line-height:1.4;background:var(--card)}
+.ch .me{align-self:flex-end;background:var(--wash);border-bottom-right-radius:2px}
+.ch .cl{align-self:flex-start;border-bottom-left-radius:2px}
+.ch small{display:block;font:500 11px var(--f-m);color:var(--mute);margin-bottom:2px}
+.ch .hl small{color:var(--mark-ink)}
+.pd .sen{font:700 21px/1.3 var(--f-d);margin-bottom:12px}
+.pd .sen u{text-decoration:none;border-bottom:2px dashed var(--draw);padding:0 14px;color:var(--draw)}
+.pd .step{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.pd .step p{font-size:14px;color:var(--mute);line-height:1.35}
+.dk input{width:100%;accent-color:var(--draw);height:32px;margin:0}
+.dk .bar{height:54px;border:1.5px solid var(--draw);border-radius:4px;overflow:hidden;background:var(--card)}
+.dk .bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--draw) 0 6px,var(--wash) 6px 9px)}
+.dk .st{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:10px 0 4px}
+.dk .st b{font:700 18px var(--f-d);padding:2px 8px;border-radius:4px}
+.dk .st span{font:500 12px var(--f-m);color:var(--mute)}
+.dk label{font-size:14px;color:var(--mute)}
+/* nieuws */
+.thk{display:flex;flex-direction:column;gap:12px}
+.thk .mono{color:var(--mute)}
+.thk h2{font-size:28px;font-weight:700}
+.thk p{font-size:16.5px;line-height:1.55}
+.thk .you{font-weight:600}
+.news{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:14px}
+.news .mono{color:var(--mute)}
+.news h2{font-size:22px;font-weight:700}
+.use{font-size:16px}
+.old{border:0;background:none;padding:0;color:var(--draw);font-weight:600;text-align:left;min-height:40px}
+.oldq{border-left:3px solid var(--draw);padding:2px 0 2px 12px}
+.oldq .mono{color:var(--mute)}
+.oldq b{display:block;font:700 17px/1.25 var(--f-d);margin:4px 0}
+.oldq p{font-size:15px;color:var(--mute)}
+/* vraag */
+textarea{width:100%;min-height:110px;font:16px/1.5 var(--f-b);border:1.5px solid var(--ink);border-radius:8px;padding:12px;background:var(--card);color:var(--ink);resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:8px 14px;font-size:14.5px;min-height:40px}
+.qa{display:flex;flex-direction:column;gap:8px}
+.qa .q{font-weight:600;border-left:4px solid var(--mark);padding-left:10px}
+.qa .a{white-space:pre-wrap;font-size:16.5px;line-height:1.55}
+@media (prefers-reduced-motion:no-preference){.br .b div i,.dk .bar i{transition:width .5s ease}nav.tabs button span{transition:background-size .25s ease}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav class="tabs" aria-label="Hoofdmenu">
+    <button id="t-learn" aria-current="true"><span>Leren</span></button>
+    <button id="t-news" aria-current="false"><span>Nieuws</span></button>
+    <button id="t-ask" aria-current="false"><span>Vraag</span></button>
+  </nav>
+</div>
+<script src="l1.js"></script>
+<script src="l2.js"></script>
+<script src="l3.js"></script>
+<script src="src.js"></script>
+<script>
+{
+const LV=(window.LV||[]).slice().sort((a,b)=>a.n-b.n),SRC=window.SRC||{};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||""))?esc(u):"";
+const pct=v=>Math.max(0,Math.min(100,Number(v)||0));
+const today=()=>new Date().toLocaleDateString("sv");
+const nlDate=d=>{const t=new Date(String(d)+"T12:00:00");return isNaN(t)?String(d||""):t.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"})};
+const S={tab:"learn",open:null,layer:"simple",done:{},tests:{},quiz:{},tq:{},news:[],thoughts:[],extra:[],nlayer:{},openLv:null,chat:[],pd:0,old:false,db:null,pdoc:null,note:""};
+const V=document.getElementById("view");
+
+/* lessen: de 36 vaste lessen staan in de pagina; nieuwe lessen komen uit de database */
+const norm=x=>({id:String(x.id),level:Number(x.level)||0,t:x.title,k:x.key||"",v:x.visual,v2:x.visual2,s:x.simple,x:x.tech,d:x.task?.do,p:x.task?.prompt,q:x.quiz?{q:x.quiz.q,o:x.quiz.opts,a:x.quiz.a,w:x.quiz.why}:null,src:x.src?[x.src.label,x.src.url]:null,isNew:true});
+const lessonsOf=L=>L.l.concat(S.extra.filter(e=>e.level===L.n&&!L.l.some(b=>b.id===e.id)));
+const all=()=>LV.flatMap(lessonsOf);
+const find=id=>all().find(l=>l.id===id);
+const levelOf=id=>LV.find(L=>lessonsOf(L).some(l=>l.id===id));
+const nextId=()=>{const a=all();return (a.find(l=>!S.done[l.id])||a[a.length-1])?.id};
+const fig=id=>id.replace("-",".");
+const paras=t=>{let a;try{a=String(t||"").split(new RegExp("(?<=[.!?])\\s+(?=[A-ZÉ‘])"))}catch{a=[String(t||"")]}const o=[];for(let i=0;i<a.length;i+=3)o.push(a.slice(i,i+3).join(" "));return o.map(p=>`<p>${esc(p)}</p>`).join("")};
+
+/* tekeningen */
+const R={
+ flow:v=>`<div class="fl">${(v.steps||[]).map((s,i)=>`<div class="s"><span class="n">${i+1}</span><div class="bx${s.hl?" hl":""}"><b>${esc(s.t)}</b>${s.s?`<span>${esc(s.s)}</span>`:""}</div></div>`).join("")}${v.loop?`<div class="lp">↺ ${esc(v.loop)}</div>`:""}</div>`,
+ bars:v=>`<div class="br">${v.pre?`<div class="pre">${esc(v.pre)}</div>`:""}${(v.rows||[]).map(r=>`<div class="b${r.hl?" h":""}"><span>${esc(r.t)}</span><div><i style="width:${pct(r.v)}%"></i></div><b>${esc(r.l??r.v)}</b></div>`).join("")}</div>`,
+ tokens:v=>`<div class="tk">${(v.rows||[]).map(r=>`<div><small>${esc(r.t)}</small>${(r.parts||[]).map(p=>`<span>${esc(p)}</span>`).join("")}</div>`).join("")}</div>`,
+ stack:v=>`<div class="sk"><div class="bar">${(v.rows||[]).map((r,i)=>`<i class="c${i%5}" style="width:${pct(r.v)}%"></i>`).join("")}</div><div class="ends"><span>${esc(v.left||"")}</span><span>${esc(v.right||"")}</span></div><div class="lg">${(v.rows||[]).map((r,i)=>`<span><i class="c${i%5}"></i>${esc(r.t)}</span>`).join("")}</div></div>`,
+ compare:v=>`<div class="cp">${[v.a,v.b].map(c=>`<div><b>${esc(c?.t)}</b><ul>${(c?.items||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`,
+ hub:v=>{const sp=(v.spokes||[]).slice(0,8),n=sp.length||1,W=340,H=236,cx=W/2,cy=H/2;return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(v.c)}: ${esc(sp.join(", "))}">${sp.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*112,y=cy+Math.sin(a)*82;return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--draw)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="7" fill="var(--card)" stroke="var(--draw)" stroke-width="1.5"/><text x="${x}" y="${y+(Math.sin(a)>0.2?24:-13)}" text-anchor="middle">${esc(s)}</text>`}).join("")}<rect x="${cx-62}" y="${cy-19}" width="124" height="38" rx="6" fill="var(--mark)" stroke="var(--mark-ink)" stroke-width="1.5"/><text x="${cx}" y="${cy+5}" text-anchor="middle" style="fill:var(--mark-ink);font:700 15px var(--f-d)">${esc(v.c)}</text></svg>`},
+ layers:v=>`<div class="ly">${(v.rows||[]).map(r=>`<div class="${r.hl?"hl":""}"><b>${esc(r.t)}</b><span>${esc(r.s||"")}</span></div>`).join("")}</div>`,
+ tree:v=>`<div class="tr"><div class="root"><b>${esc(v.root?.t)}</b>${v.root?.s?`<span>${esc(v.root.s)}</span>`:""}</div><div class="stem"></div><div class="kids">${(v.kids||[]).map(k=>`<div><b>${esc(k.t)}</b>${k.s?`<span>${esc(k.s)}</span>`:""}</div>`).join("")}</div></div>`,
+ steps:v=>{const r=v.rows||[],n=Math.max(1,r.length-1);return `<div class="sp">${r.map((x,i)=>`<div class="${x.hl?"hl":""}" style="width:${58+42*i/n}%"><b>${esc(x.t)}</b><span>${esc(x.s||"")}</span></div>`).join("")}</div>`},
+ anatomy:v=>`<div class="an">${(v.parts||[]).map(p=>`<div><b>${esc(p.k)}</b><span>${esc(p.t)}</span></div>`).join("")}</div>`,
+ timeline:v=>`<div class="tl">${(v.pts||[]).map(p=>`<div class="${p.hl?"h":""}"><b>${esc(p.t)}</b><span>${esc(p.s||"")}</span></div>`).join("")}</div>`,
+ cycle:v=>{const st=(v.steps||[]).slice(0,6),n=st.length||1,W=340,H=190,cx=W/2,cy=H/2,rx=118,ry=66;const P=a=>[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry];return `<div class="cy"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kringloop: ${esc(st.join(", "))}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--draw)" stroke-width="1.5" stroke-dasharray="5 4"/>${st.map((_,i)=>{const am=-Math.PI/2+(i+.5)*2*Math.PI/n,[x,y]=P(am),d=Math.atan2(ry*Math.cos(am),-rx*Math.sin(am))*180/Math.PI;return `<path d="M-6,-5 L6,0 L-6,5 Z" fill="var(--draw)" transform="translate(${x},${y}) rotate(${d})"/>`}).join("")}${st.map((_,i)=>{const [x,y]=P(-Math.PI/2+i*2*Math.PI/n);return `<circle cx="${x}" cy="${y}" r="14" fill="${i===(v.hl??-1)?"var(--mark)":"var(--card)"}" stroke="var(--draw)" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-weight:600${i===(v.hl??-1)?";fill:var(--mark-ink)":""}">${i+1}</text>`}).join("")}<text x="${cx}" y="${cy+5}" text-anchor="middle" style="font:700 16px var(--f-d)">${esc(v.c||"")}</text></svg><ol>${st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`},
+ matrix:v=>{const c=v.cells||[],h=v.hl??-1,cell=i=>`<div class="c${i===h?" hl":""}">${esc(c[i]||"")}</div>`;return `<div class="mx"><span class="ax ay">${esc(v.y?.[1]||"")}</span>${cell(0)}${cell(1)}<span class="ax ay">${esc(v.y?.[0]||"")}</span>${cell(2)}${cell(3)}<span></span><span class="ax">${esc(v.x?.[0]||"")}</span><span class="ax">${esc(v.x?.[1]||"")}</span></div>`},
+ chat:v=>`<div class="ch">${(v.msgs||[]).map(m=>`<div class="${m.who==="jij"?"me":"cl"}${m.hl?" hl":""}"><small>${m.who==="jij"?"Jij":"Claude"}</small>${esc(m.t)}</div>`).join("")}</div>`,
+ predict:v=>{const it=v.items||[],i=S.pd%Math.max(1,it.length),x=it[i]||{c:[]};return `<div class="pd"><div class="sen">${esc(x.s)} <u>?</u></div>${R.bars({rows:x.c.map((c,j)=>({t:c[0],v:c[1],l:c[1]+"%",hl:j===0}))})}<div class="step"><p>${esc(x.n||"")}</p><button class="btn ghost" data-pd>Volgende zin</button></div></div>`},
+ desk:v=>`<div class="dk"><div class="bar"><i id="dk-i" style="width:25%"></i></div><div class="st"><b id="dk-b" style="background:var(--good-bg);color:var(--good)">Scherp</b><span id="dk-n">25% vol</span></div><label for="dk-r">Schuif: hoe lang is het gesprek?</label><input id="dk-r" type="range" min="3" max="100" value="25"></div>`
+};
+const vis=(v,id,n)=>v&&R[v.type]?`<figure class="fig" style="margin:0">${v.title?`<figcaption class="cap"><span>${esc(v.title)}</span></figcaption>`:""}${R[v.type](v)}</figure>`:"";
+
+/* schermen */
+function learn(){
+ const a=all(),dn=a.filter(l=>S.done[l.id]).length,nx=nextId(),L=find(nx),cur=levelOf(nx),fin=dn===a.length;
+ let h=`<header class="hd"><h1>${fin?"Leerpad afgerond":`Les ${dn+1} van ${a.length}`}</h1></header><div class="pad">`;
+ if(L)h+=`<button class="today" data-open="${esc(nx)}"><h2>${esc(L.t)}</h2><span class="btn">${fin?"Open les":"Start"}</span></button>`;
+ 
+ h+=LV.map(Lv=>{const ls=lessonsOf(Lv),open=(S.openLv??cur?.n)===Lv.n,d=ls.filter(l=>S.done[l.id]).length,ts=S.tests[Lv.n];
+  return `<section class="lv${cur?.n===Lv.n?" cur":""}"><button class="lvh" data-lv="${Lv.n}" aria-expanded="${open}"><b>${Lv.n}</b><h3>${esc(Lv.t)}</h3><span class="mono">${d}/${ls.length}</span></button>${open?`<div class="ls">${ls.map(l=>`<button class="l${S.done[l.id]?" done":""}${l.id===nx&&!fin?" nx":""}" data-open="${esc(l.id)}"><span class="mono">${esc(fig(l.id))}</span><span>${esc(l.t)}${l.isNew?"<em>nieuw</em>":""}</span><i></i></button>`).join("")}${Lv.test?`<button class="l${ts!=null?" done":""}" data-open="t${Lv.n}"><span class="mono">T${Lv.n}</span><span>Toets niveau ${Lv.n}${ts!=null?` · ${ts} van ${Lv.test.length} goed`:""}</span><i></i></button>`:""}</div>`:""}</section>`}).join("");
+ return h+`</div>`;
+}
+const quizHtml=(q,key,pick)=>`<p class="qq">${esc(q.q)}</p><div class="opts">${(q.o||[]).map((o,i)=>`<button class="opt${pick!=null?(i===q.a?" ok":(i===pick?" no":"")):""}" data-pick="${esc(key)}" data-i="${i}" ${pick!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>${pick!=null&&q.w?`<p class="why">${esc(q.w)}</p>`:""}`;
+function lesson(id){
+ const L=find(id);if(!L)return learn();
+ const Lv=levelOf(id),src=L.src||SRC[id];
+ let h=`<header class="hd sm"><button class="back" data-back>‹ Leren</button><h1>${esc(L.t)}</h1></header><div class="pad">`;
+ h+=vis(S.layer==="tech"&&L.v2?L.v2:L.v,id,"");
+ h+=`<div class="seg" role="group" aria-label="Uitleg"><button data-layer="simple" aria-pressed="${S.layer==="simple"}">Simpel</button><button data-layer="tech" aria-pressed="${S.layer==="tech"}">Technisch</button></div>`;
+ h+=`<div class="sec txt">${paras(S.layer==="simple"?L.s:L.x)}</div>`;
+ if(L.p||L.d)h+=`<section class="sec"><div class="lab">Doe het</div><div class="task">${L.d?`<p>${esc(L.d)}</p>`:""}${L.p?`<div class="pr" id="pr">${esc(L.p)}</div><div class="row"><button class="btn ghost" data-copy>Kopieer</button></div>`:""}</div></section>`;
+ if(L.q?.q)h+=`<section class="sec"><div class="lab">Toets</div>${quizHtml(L.q,id,S.quiz[id])}</section>`;
+ if(src&&safeUrl(src[1]))h+=`<p class="src">Bron: <a href="${safeUrl(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a></p>`;
+ h+=`<button class="btn wide${S.done[id]?" ghost":" mark"}" data-done="${esc(id)}">${S.done[id]?"Terug":"Klaar"}</button></div>`;
+ return h;
+}
+function test(n){
+ const Lv=LV.find(L=>L.n===n);if(!Lv?.test)return learn();
+ const picks=Lv.test.map((_,i)=>S.tq[n+"-"+i]),all3=picks.every(p=>p!=null),score=Lv.test.filter((q,i)=>picks[i]===q.a).length;
+ return `<header class="hd sm"><button class="back" data-back>‹ Leren</button><h1>Toets niveau ${n}</h1></header><div class="pad">${Lv.test.map((q,i)=>`<section class="sec">${quizHtml(q,"T"+n+"-"+i,picks[i])}</section>`).join("")}${all3?`<p class="qq">${score} van ${Lv.test.length} goed.</p><button class="btn wide mark" data-back>Terug</button>`:""}</div>`;
+}
+function news(){
+ let h=`<header class="hd"><h1>Nieuws</h1></header><div class="pad">`;
+ if(!S.news.length)h+=`<p class="note">${S.db===null?"Laden…":"Nog geen nieuws."}</p>`;
+ h+=S.news.map(n=>{const ly=S.nlayer[n.id]||"simple";return `<article class="news"><span class="mono">${esc(nlDate(n.date))}</span><h2>${esc(n.title)}</h2>${vis(n.visual,"N","")}<div class="seg" role="group" aria-label="Uitleg"><button data-nl="${esc(n.id)}" data-v="simple" aria-pressed="${ly==="simple"}">Simpel</button><button data-nl="${esc(n.id)}" data-v="tech" aria-pressed="${ly==="tech"}">Technisch</button></div><p>${esc(ly==="simple"?n.simple:n.tech)}</p>${n.use?`<p class="use"><b>Voor jou:</b> ${esc(n.use)}</p>`:""}${safeUrl(n.src?.url)?`<p class="src">Bron: <a href="${safeUrl(n.src.url)}" target="_blank" rel="noopener">${esc(n.src.label||"bron")}</a></p>`:""}</article>`}).join("");
+ return h+`</div>`;
+}
+let sample=null,abort=null,busy=false;
+function ask(){
+ const th=S.thoughts[0];
+ let h=`<header class="hd"><h1>Vraag</h1></header><div class="pad">`;
+ if(th)h+=`<article class="thk"><span class="mono">${esc(nlDate(th.date))}</span><h2>${esc(th.q)}</h2>${(th.insight||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${th.you?`<p class="you">${esc(th.you)}</p>`:""}</article>`;
+ return h+`<div class="sec"><textarea id="qa" aria-label="Jouw vraag of reactie" placeholder="Reageer, of stel je eigen vraag"></textarea>${S.noSample?`<a class="btn wide" id="openc" target="_blank" rel="noopener" href="https://claude.ai/new">Vraag aan Claude</a>`:`<button class="btn wide" id="send">Vraag aan Claude</button>`}</div><div id="qas" style="display:flex;flex-direction:column;gap:20px" aria-live="polite">${chatHtml()}</div></div>`;
+}
+const askId=()=>(S.open&&find(S.open)?S.open:null)||S.last||nextId();
+const chatHtml=()=>S.chat.slice().reverse().map(c=>`<div class="qa"><p class="q">${esc(c.q)}</p><p class="a">${esc(c.a)}</p></div>`).join("");
+function render(){
+ const o=S.open;
+ V.innerHTML=S.tab==="learn"?(o?(/^t\d+$/.test(o)?test(Number(o.slice(1))):lesson(o)):learn()):S.tab==="news"?news():ask();
+ for(const t of["learn","news","ask"])document.getElementById("t-"+t).setAttribute("aria-current",S.tab===t);
+}
+function go(tab){S.tab=tab;render();V.scrollTop=0}
+document.getElementById("t-learn").onclick=()=>{if(S.tab==="learn")S.open=null;go("learn")};
+document.getElementById("t-news").onclick=()=>go("news");
+document.getElementById("t-ask").onclick=()=>go("ask");
+const askUrl=q=>{const th=S.thoughts[0];return "https://claude.ai/new?q="+encodeURIComponent((th?"Denkvraag uit mijn leerapp: "+th.q+"\n\n":"")+q+"\n\nAntwoord in het Nederlands in twee delen: eerst simpel, alsof je het aan je oma uitlegt, daarna technisch.")};
+V.addEventListener("input",e=>{
+ if(e.target.id==="qa"){const a=document.getElementById("openc");if(a)a.href=e.target.value.trim()?askUrl(e.target.value.trim()):"https://claude.ai/new";return}
+ if(e.target.id!=="dk-r")return;
+ const v=Number(e.target.value),b=document.getElementById("dk-b");
+ document.getElementById("dk-i").style.width=v+"%";document.getElementById("dk-n").textContent=v+"% vol";
+ const st=v<45?["Scherp","good"]:v<78?["Details vervagen","mark"]:["Tijd voor een nieuw gesprek","bad"];
+ b.textContent=st[0];b.style.background=st[1]==="mark"?"var(--mark)":`var(--${st[1]}-bg)`;b.style.color=st[1]==="mark"?"var(--mark-ink)":`var(--${st[1]})`;
+});
+V.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.open){S.open=d.open;if(find(d.open))S.last=d.open;S.pd=0;render();V.scrollTop=0}
+ else if("back" in d){S.open=null;render();V.scrollTop=0}
+ else if(d.lv){const n=Number(d.lv),cur=S.openLv??levelOf(nextId())?.n;S.openLv=cur===n?0:n;render()}
+ else if(d.layer){S.layer=d.layer;try{localStorage.setItem("c10-layer",S.layer)}catch{}const y=V.scrollTop;render();V.scrollTop=y}
+ else if(d.nl){S.nlayer[d.nl]=d.v;const y=V.scrollTop;render();V.scrollTop=y}
+ else if(d.pick!=null){const y=V.scrollTop,i=Number(d.i);if(d.pick[0]==="T"){S.tq[d.pick.slice(1)]=i;const n=Number(d.pick.slice(1).split("-")[0]),Lv=LV.find(L=>L.n===n);if(Lv.test.every((_,j)=>S.tq[n+"-"+j]!=null)){S.tests[n]=Lv.test.filter((q,j)=>S.tq[n+"-"+j]===q.a).length;save()}}else S.quiz[d.pick]=i;render();V.scrollTop=y}
+ else if("pd" in d){S.pd++;const y=V.scrollTop;render();V.scrollTop=y}
+ else if("copy" in d){try{await navigator.clipboard.writeText(document.getElementById("pr").textContent);b.textContent="Gekopieerd"}catch{b.textContent="Kopiëren lukt hier niet"}}
+ else if(d.done){if(!S.done[d.done]){S.done[d.done]=today();save()}S.open=null;S.openLv=null;render();V.scrollTop=0}
+ else if("old" in d){S.old=!S.old;render()}
+ else if(d.q){document.getElementById("qa").value=d.q}
+ else if(b.id==="send")send(b);
+});
+async function send(btn){
+ const ta=document.getElementById("qa"),q=ta.value.trim();if(!q||busy)return;
+ const box=document.getElementById("qas");
+ if(!sample){S.chat.push({q,a:"Vragen stellen werkt hier nu niet. Open Claude en stel je vraag daar."});box.innerHTML=chatHtml();return}
+ const id=askId(),L=find(id),c={q,a:"Claude denkt na…"};
+ const sys=`Je bent de docent in een leerapp over Claude voor een Nederlandse ondernemer. Hij programmeert alleen via Claude en wil concepten begrijpen, geen programmeertalen leren. Hij leert visueel. Antwoord in het Nederlands, zonder markdown en zonder emoji.\nGeef precies twee delen met deze kopjes op een eigen regel:\nSIMPEL\nMaximaal 4 zinnen, alsof je het aan je oma uitlegt, met een vergelijking uit het dagelijks leven.\nTECHNISCH\nMaximaal 6 zinnen met de juiste termen.\nWeet je iets niet zeker, zeg dat dan.\n\nDenkvraag van vandaag in de app: ${S.thoughts[0]?.q||"geen"} ${(S.thoughts[0]?.insight||[]).join(" ")}\nLes waar hij mee bezig is: ${L?.t||""}. ${L?.s||""}`;
+ const msgs=[];S.chat.slice(-3).forEach(p=>{msgs.push({role:"user",content:p.q},{role:"assistant",content:p.a})});
+ msgs.push({role:"user",content:(msgs.length?"":sys+"\n\n")+"Vraag: "+q});if(msgs.length>1)msgs[0].content=sys+"\n\n"+msgs[0].content;
+ S.chat.push(c);box.innerHTML=chatHtml();ta.value="";busy=true;btn.disabled=true;
+ const out=box.querySelector(".qa .a");abort?.abort();abort=new AbortController();
+ try{const r=await sample(msgs,{model:"claude-fable-5-2",modelTier:"complex",cache:false,signal:abort.signal,onText:({text})=>{c.a=text;if(out.isConnected)out.textContent=text}});c.a=r?.text||c.a}
+ catch(err){c.a=err?.code==="not_granted"?"Geef toestemming om Claude te laten antwoorden, of stel je vraag in Claude zelf.":err?.code==="rate_limited"?"Even te veel vragen achter elkaar. Probeer het over een minuut opnieuw.":"Er ging iets mis. Probeer het opnieuw."}
+ busy=false;if(S.tab==="ask"){const y=V.scrollTop;render();V.scrollTop=y}
+}
+/* voortgang: in de browser en, als het kan, in je account zodat telefoon en laptop gelijk lopen */
+let saveT=null;
+function save(){
+ try{localStorage.setItem("c10-progress",JSON.stringify({done:S.done,tests:S.tests}))}catch{}
+ if(!S.pdoc)return;clearTimeout(saveT);
+ saveT=setTimeout(()=>S.pdoc.set({done:S.done,tests:S.tests,updated:today()}).catch(()=>{}),400);
+}
+try{const p=JSON.parse(localStorage.getItem("c10-progress")||"{}");S.done=p.done||{};S.tests=p.tests||{};const old=JSON.parse(localStorage.getItem("cl-done")||"{}");S.done={...old,...S.done};S.layer=localStorage.getItem("c10-layer")==="tech"?"tech":"simple"}catch{}
+render();
+(async()=>{
+ const db=await window.claude?.use?.("db");
+ if(!db){S.db=false;render();
+  try{const r=await fetch("data.json",{cache:"no-cache"});if(r.ok){const d=await r.json();S.news=(d.news||[]).filter(x=>x&&x.title).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,21);S.thoughts=(d.thoughts||[]).filter(x=>x&&x.q).sort((a,b)=>String(b.date).localeCompare(String(a.date)));S.extra=(d.lessons||[]).filter(x=>x&&x.id&&x.title&&x.level).map(norm);if(!S.open&&!document.getElementById("qa")?.value){const y=V.scrollTop;render();V.scrollTop=y}}}catch{}
+  return}
+ S.db=db;
+ const quiet=()=>{if(S.tab==="news"||(S.tab==="learn"&&!S.open)||(S.tab==="ask"&&!busy&&!document.getElementById("qa")?.value)){const y=V.scrollTop;render();V.scrollTop=y}};
+ db.collection("news").onSnapshot(s=>{S.news=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.title).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,21);quiet()},()=>{});
+ db.collection("thoughts").onSnapshot(s=>{S.thoughts=s.docs.map(d=>d.data()).filter(x=>x&&x.q).sort((a,b)=>String(b.date).localeCompare(String(a.date)));quiet()},()=>{});
+ db.collection("lessons").onSnapshot(s=>{S.extra=s.docs.map(d=>d.data()).filter(x=>x&&x.id&&x.title&&x.level).map(norm);quiet()},()=>{});
+ try{
+  const user=await window.claude.use("user"),uid=user&&await user.id();
+  if(uid){
+   S.pdoc=db.collection("data/users/"+uid).doc("progress");
+   const merge=s=>{if(!s.exists)return false;const x=s.data();let ch=false;for(const[k,v]of Object.entries(x.done||{}))if(!S.done[k]){S.done[k]=v;ch=true}for(const[k,v]of Object.entries(x.tests||{}))if(S.tests[k]==null){S.tests[k]=v;ch=true}return ch};
+   const s=await S.pdoc.get();const ch=merge(s);
+   try{merge(await db.doc("progress/main").get())}catch{}
+   if(ch)quiet();
+   if(!s.metadata?.fromCache&&Object.keys(S.done).length>Object.keys(s.exists?(s.data().done||{}):{}).length)save();
+  }
+ }catch{}
+})();
+(async()=>{sample=await window.claude?.use?.("sample");if(!sample){S.noSample=true;if(S.tab==="ask"&&!document.getElementById("qa")?.value)render()}})();
+if(!window.claude&&"serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}}
+}
+</script>
+</body>
+</html>
