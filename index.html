@@ -250,7 +250,7 @@ textarea{width:100%;min-height:110px;font:16px/1.5 var(--f-b);border:1.5px solid
 <script src="src.js"></script>
 <script>
 {
-const LV=(window.LV||[]).slice().sort((a,b)=>a.n-b.n),SRC=window.SRC||{};
+const BASE=(window.LV||[]).slice().sort((a,b)=>a.n-b.n),SRC=window.SRC||{};let LV=BASE;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||""))?esc(u):"";
 const pct=v=>Math.max(0,Math.min(100,Number(v)||0));
@@ -261,6 +261,7 @@ const V=document.getElementById("view");
 
 /* lessen: de 36 vaste lessen staan in de pagina; nieuwe lessen komen uit de database */
 const norm=x=>({id:String(x.id),level:Number(x.level)||0,t:x.title,k:x.key||"",v:x.visual,v2:x.visual2,s:x.simple,x:x.tech,d:x.task?.do,p:x.task?.prompt,q:x.quiz?{q:x.quiz.q,o:x.quiz.opts,a:x.quiz.a,w:x.quiz.why}:null,src:x.src?[x.src.label,x.src.url]:null,isNew:true});
+const setBlocks=a=>{LV=(a||[]).filter(b=>b&&b.id&&b.title&&Array.isArray(b.lessons)).sort((x,y)=>String(y.date).localeCompare(String(x.date))).map((b,i)=>({n:101+i,t:b.title,s:"",blk:true,l:b.lessons.map((x,j)=>({...norm({...x,id:"q-"+b.id+"-"+(j+1),level:101+i}),isNew:false}))})).concat(BASE)};
 const lessonsOf=L=>L.l.concat(S.extra.filter(e=>e.level===L.n&&!L.l.some(b=>b.id===e.id)));
 const all=()=>LV.flatMap(lessonsOf);
 const find=id=>all().find(l=>l.id===id);
@@ -297,7 +298,7 @@ function learn(){
  if(L)h+=`<button class="today" data-open="${esc(nx)}"><h2>${esc(L.t)}</h2><span class="btn">${fin?"Open les":"Start"}</span></button>`;
  
  h+=LV.map(Lv=>{const ls=lessonsOf(Lv),open=(S.openLv??cur?.n)===Lv.n,d=ls.filter(l=>S.done[l.id]).length,ts=S.tests[Lv.n];
-  return `<section class="lv${cur?.n===Lv.n?" cur":""}"><button class="lvh" data-lv="${Lv.n}" aria-expanded="${open}"><b>${Lv.n}</b><h3>${esc(Lv.t)}</h3><span class="mono">${d}/${ls.length}</span></button>${open?`<div class="ls">${ls.map(l=>`<button class="l${S.done[l.id]?" done":""}${l.id===nx&&!fin?" nx":""}" data-open="${esc(l.id)}"><span class="mono">${esc(fig(l.id))}</span><span>${esc(l.t)}${l.isNew?"<em>nieuw</em>":""}</span><i></i></button>`).join("")}${Lv.test?`<button class="l${ts!=null?" done":""}" data-open="t${Lv.n}"><span class="mono">T${Lv.n}</span><span>Toets niveau ${Lv.n}${ts!=null?` · ${ts} van ${Lv.test.length} goed`:""}</span><i></i></button>`:""}</div>`:""}</section>`}).join("");
+  return `<section class="lv${cur?.n===Lv.n?" cur":""}"><button class="lvh" data-lv="${Lv.n}" aria-expanded="${open}"><b>${Lv.blk?"+":Lv.n}</b><h3>${esc(Lv.t)}</h3><span class="mono">${d}/${ls.length}</span></button>${open?`<div class="ls">${ls.map((l,j)=>`<button class="l${S.done[l.id]?" done":""}${l.id===nx&&!fin?" nx":""}" data-open="${esc(l.id)}"><span class="mono">${Lv.blk?j+1:esc(fig(l.id))}</span><span>${esc(l.t)}${l.isNew?"<em>nieuw</em>":""}</span><i></i></button>`).join("")}${Lv.test?`<button class="l${ts!=null?" done":""}" data-open="t${Lv.n}"><span class="mono">T${Lv.n}</span><span>Toets niveau ${Lv.n}${ts!=null?` · ${ts} van ${Lv.test.length} goed`:""}</span><i></i></button>`:""}</div>`:""}</section>`}).join("");
  return h+`</div>`;
 }
 const quizHtml=(q,key,pick)=>`<p class="qq">${esc(q.q)}</p><div class="opts">${(q.o||[]).map((o,i)=>`<button class="opt${pick!=null?(i===q.a?" ok":(i===pick?" no":"")):""}" data-pick="${esc(key)}" data-i="${i}" ${pick!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>${pick!=null&&q.w?`<p class="why">${esc(q.w)}</p>`:""}`;
@@ -330,7 +331,7 @@ function ask(){
  const th=S.thoughts[0];
  let h=`<header class="hd"><h1>Vraag</h1></header><div class="pad">`;
  if(th)h+=`<article class="thk"><span class="mono">${esc(nlDate(th.date))}</span><h2>${esc(th.q)}</h2>${(th.insight||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${th.you?`<p class="you">${esc(th.you)}</p>`:""}</article>`;
- return h+`<div class="sec"><textarea id="qa" aria-label="Jouw vraag of reactie" placeholder="Reageer, of stel je eigen vraag"></textarea>${S.noSample?`<a class="btn wide" id="openc" target="_blank" rel="noopener" href="https://claude.ai/new">Vraag aan Claude</a>`:`<button class="btn wide" id="send">Vraag aan Claude</button>`}</div><div id="qas" style="display:flex;flex-direction:column;gap:20px" aria-live="polite">${chatHtml()}</div></div>`;
+ return h+`<div class="sec"><textarea id="qa" aria-label="Jouw vraag of reactie" placeholder="Reageer, of stel je eigen vraag"></textarea>${S.noSample?`<a class="btn wide" id="openc" target="_blank" rel="noopener" href="https://claude.ai/new">Vraag aan Claude</a>`:`<button class="btn wide" id="send">Vraag aan Claude</button>`}<button class="old" data-blk>Maak hier een lessenblok van</button><p class="note" id="blkn" hidden></p></div><div id="qas" style="display:flex;flex-direction:column;gap:20px" aria-live="polite">${chatHtml()}</div></div>`;
 }
 const askId=()=>(S.open&&find(S.open)?S.open:null)||S.last||nextId();
 const chatHtml=()=>S.chat.slice().reverse().map(c=>`<div class="qa"><p class="q">${esc(c.q)}</p><p class="a">${esc(c.a)}</p></div>`).join("");
@@ -363,7 +364,7 @@ V.addEventListener("click",async e=>{
  else if("pd" in d){S.pd++;const y=V.scrollTop;render();V.scrollTop=y}
  else if("copy" in d){try{await navigator.clipboard.writeText(document.getElementById("pr").textContent);b.textContent="Gekopieerd"}catch{b.textContent="Kopiëren lukt hier niet"}}
  else if(d.done){if(!S.done[d.done]){S.done[d.done]=today();save()}S.open=null;S.openLv=null;render();V.scrollTop=0}
- else if("old" in d){S.old=!S.old;render()}
+ else if("blk" in d){const q=document.getElementById("qa").value.trim(),n=document.getElementById("blkn");n.hidden=false;if(!q){n.textContent="Typ eerst je vraag."}else{try{await navigator.clipboard.writeText("Lessenblok: "+q);n.textContent="Gekopieerd. Plak dit in je Claude-project; het blok staat daarna bovenaan Leren."}catch{n.textContent="Stuur in je Claude-project: Lessenblok: "+q}}}
  else if(d.q){document.getElementById("qa").value=d.q}
  else if(b.id==="send")send(b);
 });
@@ -393,13 +394,14 @@ render();
 (async()=>{
  const db=await window.claude?.use?.("db");
  if(!db){S.db=false;render();
-  try{const r=await fetch("data.json",{cache:"no-cache"});if(r.ok){const d=await r.json();S.news=(d.news||[]).filter(x=>x&&x.title).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,21);S.thoughts=(d.thoughts||[]).filter(x=>x&&x.q).sort((a,b)=>String(b.date).localeCompare(String(a.date)));S.extra=(d.lessons||[]).filter(x=>x&&x.id&&x.title&&x.level).map(norm);if(!S.open&&!document.getElementById("qa")?.value){const y=V.scrollTop;render();V.scrollTop=y}}}catch{}
+  try{const r=await fetch("data.json",{cache:"no-cache"});if(r.ok){const d=await r.json();S.news=(d.news||[]).filter(x=>x&&x.title).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,21);S.thoughts=(d.thoughts||[]).filter(x=>x&&x.q).sort((a,b)=>String(b.date).localeCompare(String(a.date)));S.extra=(d.lessons||[]).filter(x=>x&&x.id&&x.title&&x.level).map(norm);setBlocks(d.blocks);if(!S.open&&!document.getElementById("qa")?.value){const y=V.scrollTop;render();V.scrollTop=y}}}catch{}
   return}
  S.db=db;
  const quiet=()=>{if(S.tab==="news"||(S.tab==="learn"&&!S.open)||(S.tab==="ask"&&!busy&&!document.getElementById("qa")?.value)){const y=V.scrollTop;render();V.scrollTop=y}};
  db.collection("news").onSnapshot(s=>{S.news=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.title).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,21);quiet()},()=>{});
  db.collection("thoughts").onSnapshot(s=>{S.thoughts=s.docs.map(d=>d.data()).filter(x=>x&&x.q).sort((a,b)=>String(b.date).localeCompare(String(a.date)));quiet()},()=>{});
  db.collection("lessons").onSnapshot(s=>{S.extra=s.docs.map(d=>d.data()).filter(x=>x&&x.id&&x.title&&x.level).map(norm);quiet()},()=>{});
+ db.collection("blocks").onSnapshot(s=>{setBlocks(s.docs.map(d=>({...d.data(),id:d.id})));quiet()},()=>{});
  try{
   const user=await window.claude.use("user"),uid=user&&await user.id();
   if(uid){
