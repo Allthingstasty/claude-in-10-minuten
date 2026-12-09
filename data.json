@@ -1,6 +1,70 @@
 {
  "news": [
   {
+   "id": "2026-12-09-versleuteling",
+   "date": "2026-12-09",
+   "title": "Claude helpt niet meer bij het kraken van versleuteling",
+   "visual": {
+    "type": "compare",
+    "title": "Wat verandert er?",
+    "a": {
+     "t": "Mag niet meer",
+     "items": [
+      "Nieuwe aanvallen op gangbare versleuteling",
+      "De wiskunde eronder oplossen",
+      "Ook post-kwantum en protocollen"
+     ]
+    },
+    "b": {
+     "t": "Mag gewoon",
+     "items": [
+      "Versleuteling in je app bouwen",
+      "Fouten in bestaande code vinden",
+      "Verouderde instellingen bijwerken"
+     ]
+    }
+   },
+   "simple": "Claude is zo goed geworden in wiskunde dat het zwakke plekken in digitale sloten kan vinden. Daarom spreekt Anthropic af: Claude helpt je een slot te plaatsen en te repareren, maar zoekt geen nieuwe manieren om sloten open te breken. Het is als een slotenmaker die wel je deur beveiligt, maar geen inbrekerscursus geeft. Voor gewoon gebruik verandert er niets.",
+   "tech": "Sinds 8 december verbiedt het gebruiksbeleid om met Claude nieuwe of verbeterde methoden te ontwikkelen om veelgebruikte cryptografie te breken, inclusief het oplossen van de wiskundige problemen waarop die veiligheid rust. De bijbehorende beveiliging staat aan op Opus 5.5, Fable 5.2 en Mythos 5.2 en geldt voor alle klanten. Anthropic verwacht dat minder dan 0,006 procent van de Opus-sessies ermee te maken krijgt. Versleuteling toevoegen aan een app, bugs in cryptografische code vinden en verouderde instellingen bijwerken blijven toegestaan. Anthropic erkent dat ook legitiem onderzoek, zoals getaltheorie, soms geblokkeerd kan worden. De nieuwsbrief van AI Report van 8 december 2026, 'Je bankapp is veilig, zeggen de AI-labs. Controleren kan niemand', gaat over zwakke plekken die AI-labs in versleuteling vinden.",
+   "use": "Bouw je iets met klantgegevens, laat Claude dan gerust de versleuteling opzetten en controleren; alleen onderzoek naar het breken ervan wordt geweigerd.",
+   "src": {
+    "label": "Anthropic: Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+   }
+  },
+  {
+   "id": "2026-12-09-claude-in-slack",
+   "date": "2026-12-09",
+   "title": "Claude taggen in Slack is nu beschikbaar voor Team en Enterprise",
+   "visual": {
+    "type": "flow",
+    "title": "Zo geef je Claude werk in Slack",
+    "steps": [
+     {
+      "t": "Tag @Claude in een thread",
+      "s": "en zeg wat er moet gebeuren"
+     },
+     {
+      "t": "Claude zet een checklist in de thread"
+     },
+     {
+      "t": "De checklist loopt mee met het werk"
+     },
+     {
+      "t": "Resultaat in dezelfde thread",
+      "hl": true
+     }
+    ]
+   },
+   "simple": "Werk je met je team in Slack, dan kun je Claude nu aanspreken als een collega. Je noemt zijn naam in een gesprek en zegt wat er moet gebeuren. Claude laat in datzelfde gesprek zien welke stappen het zet en levert daar het resultaat af. Zoals je een collega op de gang even iets vraagt, zonder een aparte afspraak te maken.",
+   "tech": "Claude Tag, de Slack-koppeling van Claude, is op 8 december uit de publieke bèta gekomen en algemeen beschikbaar op Team- en Enterprise-plannen. Een eigenaar van de Claude-organisatie zet het op en voegt Claude toe aan een kanaal. Wie daar @Claude tagt in een thread, krijgt een checklist die Claude bijwerkt, met het resultaat in dezelfde thread. Sinds 7 december kunnen beheerders ook alleen-lezen-toegang tot GitHub geven, zodat mensen vragen over een repository kunnen stellen zonder dat Claude iets kan wijzigen. Limieten noemt de aankondiging niet.",
+   "use": "Heb je een Team-plan en werk je in Slack, dan kan je hele team Claude werk geven zonder de Claude-app te openen.",
+   "src": {
+    "label": "Anthropic: Claude Tag in Slack is now generally available",
+    "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+   }
+  },
+  {
    "id": "2026-12-08-projecten",
    "date": "2026-12-08",
    "title": "Projecten (Beta): één chat die het werk verdeelt",
@@ -26,6 +90,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-09",
+   "q": "Wie beslist welke ontdekkingen een AI mag doen?",
+   "insight": [
+    "Tot nu toe begrensde de werkelijkheid wat we wisten: een bewijs bestond pas als iemand slim en koppig genoeg was om het te vinden. Deze week trok Anthropic zelf een grens. Claude mag geen nieuwe manieren meer zoeken om veelgebruikte versleuteling te breken, juist omdat het daar goed in begint te worden. Daarmee is de vraag niet langer alleen of een ontdekking mogelijk is, maar ook of ze wordt toegestaan.",
+    "Ik denk dat deze grens terecht is: een gebroken slot schaadt iedereen tegelijk, en het vervangen kost jaren. Maar het principe is groter dan dit ene geval. Als de rand van onze kennis een beleidskeuze van een paar bedrijven wordt, hoort die keuze uitlegbaar en toetsbaar te zijn, en dat is ze nu maar half. Onzeker blijft bovendien of zo'n rem iets uithaalt als een ander lab hem niet zet."
+   ],
+   "you": "Voor jou: welke kennis in je bedrijf is waardevol omdat ze moeilijk te vinden is, en wat als dat morgen niet meer geldt?"
+  },
   {
    "date": "2026-12-08",
    "q": "Als uitvoeren bijna gratis wordt, wat wordt dan schaars?",
