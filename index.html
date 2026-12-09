@@ -226,6 +226,7 @@ nav.tabs button[aria-current="true"] span{background-size:100% 40%}
 .oldq b{display:block;font:700 17px/1.25 var(--f-d);margin:4px 0}
 .oldq p{font-size:15px;color:var(--mute)}
 /* vraag */
+#wk{width:100%;min-height:54px;font:17px var(--f-b);border:1.5px solid var(--ink);border-radius:8px;padding:0 14px;background:var(--card);color:var(--ink)}
 textarea{width:100%;min-height:110px;font:16px/1.5 var(--f-b);border:1.5px solid var(--ink);border-radius:8px;padding:12px;background:var(--card);color:var(--ink);resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:8px 14px;font-size:14.5px;min-height:40px}
@@ -256,7 +257,7 @@ const safeUrl=u=>/^https:\/\//.test(String(u||""))?esc(u):"";
 const pct=v=>Math.max(0,Math.min(100,Number(v)||0));
 const today=()=>new Date().toLocaleDateString("sv");
 const nlDate=d=>{const t=new Date(String(d)+"T12:00:00");return isNaN(t)?String(d||""):t.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"})};
-const S={tab:"learn",open:null,layer:"simple",done:{},tests:{},read:{},quiz:{},tq:{},news:[],thoughts:[],extra:[],nlayer:{},openLv:null,chat:[],pd:0,old:false,db:null,pdoc:null,note:""};
+const S={tab:"learn",open:null,layer:"simple",done:{},tests:{},read:{},work:null,quiz:{},tq:{},news:[],thoughts:[],extra:[],nlayer:{},openLv:null,chat:[],pd:0,old:false,db:null,pdoc:null,note:""};
 const V=document.getElementById("view");
 
 /* lessen: de 36 vaste lessen staan in de pagina; nieuwe lessen komen uit de database */
@@ -309,7 +310,7 @@ function lesson(id){
  h+=vis(S.layer==="tech"&&L.v2?L.v2:L.v,id,"");
  h+=`<div class="seg" role="group" aria-label="Uitleg"><button data-layer="simple" aria-pressed="${S.layer==="simple"}">Simpel</button><button data-layer="tech" aria-pressed="${S.layer==="tech"}">Technisch</button></div>`;
  h+=`<div class="sec txt">${paras(S.layer==="simple"?L.s:L.x)}</div>`;
- if(L.p||L.d)h+=`<section class="sec"><div class="lab">Doe het</div><div class="task">${L.d?`<p>${esc(L.d)}</p>`:""}${L.p?`<div class="pr" id="pr">${esc(L.p)}</div><div class="row"><button class="btn ghost" data-copy>Kopieer</button></div>`:""}</div></section>`;
+ if(L.p||L.d)h+=`<section class="sec"><div class="lab">Doe het</div><div class="task">${L.d?`<p>${esc(L.d)}</p>`:""}${L.p?`<div class="pr" id="pr">${esc(wk()+L.p)}</div><div class="row"><button class="btn ghost" data-copy>Kopieer</button></div>`:""}</div></section>`;
  if(L.q?.q)h+=`<section class="sec"><div class="lab">Toets</div>${quizHtml(L.q,id,S.quiz[id])}</section>`;
  if(src&&safeUrl(src[1]))h+=`<p class="src">Bron: <a href="${safeUrl(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a></p>`;
  h+=`<button class="btn wide${S.done[id]?" ghost":" mark"}" data-done="${esc(id)}">${S.done[id]?"Terug":"Klaar"}</button></div>`;
@@ -332,12 +333,16 @@ function ask(){
  const th=S.thoughts[0];
  let h=`<header class="hd"><h1>Vraag</h1></header><div class="pad">`;
  if(th)h+=`<article class="thk"><span class="mono">${esc(nlDate(th.date))}</span><h2>${esc(th.q)}</h2>${(th.insight||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${th.you?`<p class="you">${esc(th.you)}</p>`:""}</article>`;
- return h+`<div class="sec"><textarea id="qa" aria-label="Jouw vraag of reactie" placeholder="Reageer, of stel je eigen vraag"></textarea>${S.noSample?`<a class="btn wide" id="openc" target="_blank" rel="noopener" href="https://claude.ai/new">Vraag aan Claude</a>`:`<button class="btn wide" id="send">Vraag aan Claude</button>`}<button class="old" data-blk>Maak hier een lessenblok van</button><p class="note" id="blkn" hidden></p></div><div id="qas" style="display:flex;flex-direction:column;gap:20px" aria-live="polite">${chatHtml()}</div></div>`;
+ return h+`<div class="sec"><textarea id="qa" aria-label="Jouw vraag of reactie" placeholder="Reageer, of stel je eigen vraag"></textarea>${S.noSample?`<a class="btn wide" id="openc" target="_blank" rel="noopener" href="https://claude.ai/new">Vraag aan Claude</a>`:`<button class="btn wide" id="send">Vraag aan Claude</button>`}<button class="old" data-blk>Maak hier een lessenblok van</button><p class="note" id="blkn" hidden></p></div><div id="qas" style="display:flex;flex-direction:column;gap:20px" aria-live="polite">${chatHtml()}</div><button class="old" data-wk="edit">${S.work?"Werk: "+esc(S.work)+". Wijzig":"Vul je werk in"}</button></div>`;
 }
 const askId=()=>(S.open&&find(S.open)?S.open:null)||S.last||nextId();
 const chatHtml=()=>S.chat.slice().reverse().map(c=>`<div class="qa"><p class="q">${esc(c.q)}</p><p class="a">${esc(c.a)}</p></div>`).join("");
+const wk=()=>S.work?"Mijn werk: "+S.work+". Stem voorbeelden en antwoord daarop af.\n\n":"";
+function welcome(){return `<header class="hd"><h1>Wat voor werk doe je?</h1></header><div class="pad"><div class="sec"><input id="wk" type="text" maxlength="80" autocomplete="organization-title" enterkeyhint="done" aria-label="Je werk" placeholder="Bijvoorbeeld: makelaar, docent, eigenaar webshop" value="${esc(S.wkOld||"")}"><p class="note">Opdrachten en vragen sluiten daarop aan.</p><button class="btn wide" data-wk="1">Verder</button><button class="old" data-wk="0">Overslaan</button></div></div>`}
+function setWork(v){S.work=String(v||"").replace(/\s+/g," ").trim().slice(0,80);S.wkOld="";try{localStorage.setItem("c10-work",S.work)}catch{}save();render();V.scrollTop=0}
 function render(){
  const o=S.open;
+ if(S.work==null){if(!document.getElementById("wk"))V.innerHTML=welcome();return}
  V.innerHTML=S.tab==="learn"?(o?(/^t\d+$/.test(o)?test(Number(o.slice(1))):lesson(o)):learn()):S.tab==="news"?news():ask();
  for(const t of["learn","news","ask"])document.getElementById("t-"+t).setAttribute("aria-current",S.tab===t);
 }
@@ -345,7 +350,7 @@ function go(tab){S.tab=tab;render();V.scrollTop=0}
 document.getElementById("t-learn").onclick=()=>{if(S.tab==="learn")S.open=null;go("learn")};
 document.getElementById("t-news").onclick=()=>go("news");
 document.getElementById("t-ask").onclick=()=>go("ask");
-const askUrl=q=>{const th=S.thoughts[0];return "https://claude.ai/new?q="+encodeURIComponent((th?"Denkvraag uit mijn leerapp: "+th.q+"\n\n":"")+q+"\n\nAntwoord in het Nederlands in twee delen: eerst simpel, alsof je het aan je oma uitlegt, daarna technisch.")};
+const askUrl=q=>{const th=S.thoughts[0];return "https://claude.ai/new?q="+encodeURIComponent(wk()+(th?"Denkvraag uit mijn leerapp: "+th.q+"\n\n":"")+q+"\n\nAntwoord in het Nederlands in twee delen: eerst simpel, alsof je het aan je oma uitlegt, daarna technisch.")};
 V.addEventListener("input",e=>{
  if(e.target.id==="qa"){const a=document.getElementById("openc");if(a)a.href=e.target.value.trim()?askUrl(e.target.value.trim()):"https://claude.ai/new";return}
  if(e.target.id!=="dk-r")return;
@@ -354,6 +359,7 @@ V.addEventListener("input",e=>{
  const st=v<45?["Scherp","good"]:v<78?["Details vervagen","mark"]:["Tijd voor een nieuw gesprek","bad"];
  b.textContent=st[0];b.style.background=st[1]==="mark"?"var(--mark)":`var(--${st[1]}-bg)`;b.style.color=st[1]==="mark"?"var(--mark-ink)":`var(--${st[1]})`;
 });
+V.addEventListener("keydown",e=>{if(e.target.id==="wk"&&e.key==="Enter"){e.preventDefault();setWork(e.target.value)}});
 V.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.open){S.open=d.open;if(find(d.open))S.last=d.open;S.pd=0;render();V.scrollTop=0}
@@ -366,7 +372,8 @@ V.addEventListener("click",async e=>{
  else if("copy" in d){try{await navigator.clipboard.writeText(document.getElementById("pr").textContent);b.textContent="Gekopieerd"}catch{b.textContent="Kopiëren lukt hier niet"}}
  else if(d.done){if(!S.done[d.done]){S.done[d.done]=today();save()}S.open=null;S.openLv=null;render();V.scrollTop=0}
  else if(d.read){S.read[d.read]=today();const keep=new Set(S.news.map(n=>n.id));if(keep.size)for(const k of Object.keys(S.read))if(!keep.has(k)&&S.read[k]<new Date(Date.now()-40*864e5).toLocaleDateString("sv"))delete S.read[k];save();const y=V.scrollTop;render();V.scrollTop=y}
- else if("blk" in d){const q=document.getElementById("qa").value.trim(),n=document.getElementById("blkn");n.hidden=false;if(!q){n.textContent="Typ eerst je vraag."}else{try{await navigator.clipboard.writeText("Lessenblok: "+q);n.textContent="Gekopieerd. Plak dit in je Claude-project; het blok staat daarna bovenaan Leren."}catch{n.textContent="Stuur in je Claude-project: Lessenblok: "+q}}}
+ else if("blk" in d){const q=document.getElementById("qa").value.trim(),n=document.getElementById("blkn");n.hidden=false;if(!q){n.textContent="Typ eerst je vraag."}else{try{await navigator.clipboard.writeText("Lessenblok: "+q+(S.work?" (mijn werk: "+S.work+")":""));n.textContent="Gekopieerd. Plak dit in je Claude-project; het blok staat daarna bovenaan Leren."}catch{n.textContent="Stuur in je Claude-project: Lessenblok: "+q}}}
+ else if(d.wk){if(d.wk==="edit"){S.wkOld=S.work;S.work=null;render();V.scrollTop=0}else setWork(d.wk==="1"?document.getElementById("wk").value:"")}
  else if(d.q){document.getElementById("qa").value=d.q}
  else if(b.id==="send")send(b);
 });
@@ -375,7 +382,7 @@ async function send(btn){
  const box=document.getElementById("qas");
  if(!sample){S.chat.push({q,a:"Vragen stellen werkt hier nu niet. Open Claude en stel je vraag daar."});box.innerHTML=chatHtml();return}
  const id=askId(),L=find(id),c={q,a:"Claude denkt na…"};
- const sys=`Je bent de docent in een leerapp over Claude voor een Nederlandse ondernemer. Hij programmeert alleen via Claude en wil concepten begrijpen, geen programmeertalen leren. Hij leert visueel. Antwoord in het Nederlands, zonder markdown en zonder emoji.\nGeef precies twee delen met deze kopjes op een eigen regel:\nSIMPEL\nMaximaal 4 zinnen, alsof je het aan je oma uitlegt, met een vergelijking uit het dagelijks leven.\nTECHNISCH\nMaximaal 6 zinnen met de juiste termen.\nWeet je iets niet zeker, zeg dat dan.\n\nDenkvraag van vandaag in de app: ${S.thoughts[0]?.q||"geen"} ${(S.thoughts[0]?.insight||[]).join(" ")}\nLes waar hij mee bezig is: ${L?.t||""}. ${L?.s||""}`;
+ const sys=`Je bent de docent in een leerapp over Claude voor een Nederlandse leerling die concepten wil begrijpen, geen programmeertalen wil leren, en visueel leert.${S.work?" Werk van de leerling: "+S.work+". Haal je voorbeelden uit dat werk.":""} Antwoord in het Nederlands, zonder markdown en zonder emoji.\nGeef precies twee delen met deze kopjes op een eigen regel:\nSIMPEL\nMaximaal 4 zinnen, alsof je het aan je oma uitlegt, met een vergelijking uit het dagelijks leven.\nTECHNISCH\nMaximaal 6 zinnen met de juiste termen.\nWeet je iets niet zeker, zeg dat dan.\n\nDenkvraag van vandaag in de app: ${S.thoughts[0]?.q||"geen"} ${(S.thoughts[0]?.insight||[]).join(" ")}\nLes waar de leerling mee bezig is: ${L?.t||""}. ${L?.s||""}`;
  const msgs=[];S.chat.slice(-3).forEach(p=>{msgs.push({role:"user",content:p.q},{role:"assistant",content:p.a})});
  msgs.push({role:"user",content:(msgs.length?"":sys+"\n\n")+"Vraag: "+q});if(msgs.length>1)msgs[0].content=sys+"\n\n"+msgs[0].content;
  S.chat.push(c);box.innerHTML=chatHtml();ta.value="";busy=true;btn.disabled=true;
@@ -389,9 +396,9 @@ let saveT=null;
 function save(){
  try{localStorage.setItem("c10-progress",JSON.stringify({done:S.done,tests:S.tests,read:S.read}))}catch{}
  if(!S.pdoc)return;clearTimeout(saveT);
- saveT=setTimeout(()=>S.pdoc.set({done:S.done,tests:S.tests,read:S.read,updated:today()}).catch(()=>{}),400);
+ saveT=setTimeout(()=>S.pdoc.set({done:S.done,tests:S.tests,read:S.read,work:S.work??null,updated:today()}).catch(()=>{}),400);
 }
-try{const p=JSON.parse(localStorage.getItem("c10-progress")||"{}");S.done=p.done||{};S.tests=p.tests||{};S.read=p.read||{};const old=JSON.parse(localStorage.getItem("cl-done")||"{}");S.done={...old,...S.done};S.layer=localStorage.getItem("c10-layer")==="tech"?"tech":"simple"}catch{}
+try{const p=JSON.parse(localStorage.getItem("c10-progress")||"{}");S.done=p.done||{};S.tests=p.tests||{};S.read=p.read||{};S.work=localStorage.getItem("c10-work");const old=JSON.parse(localStorage.getItem("cl-done")||"{}");S.done={...old,...S.done};S.layer=localStorage.getItem("c10-layer")==="tech"?"tech":"simple"}catch{}
 render();
 (async()=>{
  const db=await window.claude?.use?.("db");
@@ -408,7 +415,7 @@ render();
   const user=await window.claude.use("user"),uid=user&&await user.id();
   if(uid){
    S.pdoc=db.collection("data/users/"+uid).doc("progress");
-   const merge=s=>{if(!s.exists)return false;const x=s.data();let ch=false;for(const[k,v]of Object.entries(x.done||{}))if(!S.done[k]){S.done[k]=v;ch=true}for(const[k,v]of Object.entries(x.read||{}))if(!S.read[k]){S.read[k]=v;ch=true}for(const[k,v]of Object.entries(x.tests||{}))if(S.tests[k]==null){S.tests[k]=v;ch=true}return ch};
+   const merge=s=>{if(!s.exists)return false;const x=s.data();let ch=false;if(S.work==null&&typeof x.work==="string"){S.work=x.work.slice(0,80);try{localStorage.setItem("c10-work",S.work)}catch{}ch=true;if(document.getElementById("wk")&&!document.getElementById("wk").value)render()}for(const[k,v]of Object.entries(x.done||{}))if(!S.done[k]){S.done[k]=v;ch=true}for(const[k,v]of Object.entries(x.read||{}))if(!S.read[k]){S.read[k]=v;ch=true}for(const[k,v]of Object.entries(x.tests||{}))if(S.tests[k]==null){S.tests[k]=v;ch=true}return ch};
    const s=await S.pdoc.get();const ch=merge(s);
    try{merge(await db.doc("progress/main").get())}catch{}
    if(ch)quiet();
