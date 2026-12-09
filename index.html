@@ -256,7 +256,7 @@ const safeUrl=u=>/^https:\/\//.test(String(u||""))?esc(u):"";
 const pct=v=>Math.max(0,Math.min(100,Number(v)||0));
 const today=()=>new Date().toLocaleDateString("sv");
 const nlDate=d=>{const t=new Date(String(d)+"T12:00:00");return isNaN(t)?String(d||""):t.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"})};
-const S={tab:"learn",open:null,layer:"simple",done:{},tests:{},quiz:{},tq:{},news:[],thoughts:[],extra:[],nlayer:{},openLv:null,chat:[],pd:0,old:false,db:null,pdoc:null,note:""};
+const S={tab:"learn",open:null,layer:"simple",done:{},tests:{},read:{},quiz:{},tq:{},news:[],thoughts:[],extra:[],nlayer:{},openLv:null,chat:[],pd:0,old:false,db:null,pdoc:null,note:""};
 const V=document.getElementById("view");
 
 /* lessen: de 36 vaste lessen staan in de pagina; nieuwe lessen komen uit de database */
@@ -322,8 +322,9 @@ function test(n){
 }
 function news(){
  let h=`<header class="hd"><h1>Nieuws</h1></header><div class="pad">`;
- if(!S.news.length)h+=`<p class="note">${S.db===null?"Laden…":"Nog geen nieuws."}</p>`;
- h+=S.news.map(n=>{const ly=S.nlayer[n.id]||"simple";return `<article class="news"><span class="mono">${esc(nlDate(n.date))}</span><h2>${esc(n.title)}</h2>${vis(n.visual,"N","")}<div class="seg" role="group" aria-label="Uitleg"><button data-nl="${esc(n.id)}" data-v="simple" aria-pressed="${ly==="simple"}">Simpel</button><button data-nl="${esc(n.id)}" data-v="tech" aria-pressed="${ly==="tech"}">Technisch</button></div><p>${esc(ly==="simple"?n.simple:n.tech)}</p>${n.use?`<p class="use"><b>Voor jou:</b> ${esc(n.use)}</p>`:""}${safeUrl(n.src?.url)?`<p class="src">Bron: <a href="${safeUrl(n.src.url)}" target="_blank" rel="noopener">${esc(n.src.label||"bron")}</a></p>`:""}</article>`}).join("");
+ const list=S.news.filter(n=>!S.read[n.id]);
+ if(!list.length)h+=`<p class="note">${S.db===null&&!S.news.length?"Laden…":S.news.length?"Alles gelezen.":"Nog geen nieuws."}</p>`;
+ h+=list.map(n=>{const ly=S.nlayer[n.id]||"simple";return `<article class="news"><span class="mono">${esc(nlDate(n.date))}</span><h2>${esc(n.title)}</h2>${vis(n.visual,"N","")}<div class="seg" role="group" aria-label="Uitleg"><button data-nl="${esc(n.id)}" data-v="simple" aria-pressed="${ly==="simple"}">Simpel</button><button data-nl="${esc(n.id)}" data-v="tech" aria-pressed="${ly==="tech"}">Technisch</button></div><p>${esc(ly==="simple"?n.simple:n.tech)}</p>${n.use?`<p class="use"><b>Voor jou:</b> ${esc(n.use)}</p>`:""}${safeUrl(n.src?.url)?`<p class="src">Bron: <a href="${safeUrl(n.src.url)}" target="_blank" rel="noopener">${esc(n.src.label||"bron")}</a></p>`:""}<button class="btn ghost" data-read="${esc(n.id)}">Gelezen</button></article>`}).join("");
  return h+`</div>`;
 }
 let sample=null,abort=null,busy=false;
@@ -364,6 +365,7 @@ V.addEventListener("click",async e=>{
  else if("pd" in d){S.pd++;const y=V.scrollTop;render();V.scrollTop=y}
  else if("copy" in d){try{await navigator.clipboard.writeText(document.getElementById("pr").textContent);b.textContent="Gekopieerd"}catch{b.textContent="Kopiëren lukt hier niet"}}
  else if(d.done){if(!S.done[d.done]){S.done[d.done]=today();save()}S.open=null;S.openLv=null;render();V.scrollTop=0}
+ else if(d.read){S.read[d.read]=today();const keep=new Set(S.news.map(n=>n.id));if(keep.size)for(const k of Object.keys(S.read))if(!keep.has(k)&&S.read[k]<new Date(Date.now()-40*864e5).toLocaleDateString("sv"))delete S.read[k];save();const y=V.scrollTop;render();V.scrollTop=y}
  else if("blk" in d){const q=document.getElementById("qa").value.trim(),n=document.getElementById("blkn");n.hidden=false;if(!q){n.textContent="Typ eerst je vraag."}else{try{await navigator.clipboard.writeText("Lessenblok: "+q);n.textContent="Gekopieerd. Plak dit in je Claude-project; het blok staat daarna bovenaan Leren."}catch{n.textContent="Stuur in je Claude-project: Lessenblok: "+q}}}
  else if(d.q){document.getElementById("qa").value=d.q}
  else if(b.id==="send")send(b);
@@ -385,11 +387,11 @@ async function send(btn){
 /* voortgang: in de browser en, als het kan, in je account zodat telefoon en laptop gelijk lopen */
 let saveT=null;
 function save(){
- try{localStorage.setItem("c10-progress",JSON.stringify({done:S.done,tests:S.tests}))}catch{}
+ try{localStorage.setItem("c10-progress",JSON.stringify({done:S.done,tests:S.tests,read:S.read}))}catch{}
  if(!S.pdoc)return;clearTimeout(saveT);
- saveT=setTimeout(()=>S.pdoc.set({done:S.done,tests:S.tests,updated:today()}).catch(()=>{}),400);
+ saveT=setTimeout(()=>S.pdoc.set({done:S.done,tests:S.tests,read:S.read,updated:today()}).catch(()=>{}),400);
 }
-try{const p=JSON.parse(localStorage.getItem("c10-progress")||"{}");S.done=p.done||{};S.tests=p.tests||{};const old=JSON.parse(localStorage.getItem("cl-done")||"{}");S.done={...old,...S.done};S.layer=localStorage.getItem("c10-layer")==="tech"?"tech":"simple"}catch{}
+try{const p=JSON.parse(localStorage.getItem("c10-progress")||"{}");S.done=p.done||{};S.tests=p.tests||{};S.read=p.read||{};const old=JSON.parse(localStorage.getItem("cl-done")||"{}");S.done={...old,...S.done};S.layer=localStorage.getItem("c10-layer")==="tech"?"tech":"simple"}catch{}
 render();
 (async()=>{
  const db=await window.claude?.use?.("db");
@@ -406,7 +408,7 @@ render();
   const user=await window.claude.use("user"),uid=user&&await user.id();
   if(uid){
    S.pdoc=db.collection("data/users/"+uid).doc("progress");
-   const merge=s=>{if(!s.exists)return false;const x=s.data();let ch=false;for(const[k,v]of Object.entries(x.done||{}))if(!S.done[k]){S.done[k]=v;ch=true}for(const[k,v]of Object.entries(x.tests||{}))if(S.tests[k]==null){S.tests[k]=v;ch=true}return ch};
+   const merge=s=>{if(!s.exists)return false;const x=s.data();let ch=false;for(const[k,v]of Object.entries(x.done||{}))if(!S.done[k]){S.done[k]=v;ch=true}for(const[k,v]of Object.entries(x.read||{}))if(!S.read[k]){S.read[k]=v;ch=true}for(const[k,v]of Object.entries(x.tests||{}))if(S.tests[k]==null){S.tests[k]=v;ch=true}return ch};
    const s=await S.pdoc.get();const ch=merge(s);
    try{merge(await db.doc("progress/main").get())}catch{}
    if(ch)quiet();
