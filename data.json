@@ -1,6 +1,68 @@
 {
  "news": [
   {
+   "id": "2026-12-10-explore",
+   "date": "2026-12-10",
+   "title": "Explore (bèta): bouw verder op wat collega's maakten",
+   "visual": {
+    "type": "flow",
+    "title": "Van gedeeld naar eigen versie",
+    "steps": [
+     {
+      "t": "Collega deelt een artifact",
+      "s": "met het bedrijf"
+     },
+     {
+      "t": "Het staat op Explore"
+     },
+     {
+      "t": "Jij kiest Make your own",
+      "hl": true
+     },
+     {
+      "t": "Privé-kopie om aan te passen"
+     }
+    ]
+   },
+   "simple": "Maakt een collega met Claude een handig rekenhulpje of dashboard, dan hoefde jij dat tot nu toe maar net te weten. Nu is er een gedeelde plank waar die bouwsels bij elkaar staan. Je gebruikt er een zoals het is, of je neemt een eigen kopie en laat Claude die aanpassen. Zoals een receptenmap op kantoor: je kookt het recept na, of je schrijft je eigen variant.",
+   "tech": "Explore is sinds 9 december in bèta op web en desktop, voor Team- en Enterprise-plannen die in aanmerking komen. Op de pagina staan artifacts die collega's met het bedrijf hebben gedeeld en waarbij de instelling Show on Explore aan staat. Met Make your own krijg je een privé-kopie die je met Claude verder bewerkt. Let op: zo'n kopie kan de bestanden en opgeslagen gegevens van het origineel bevatten die de kopieerder mag zien. Op Team staat Explore standaard aan, op Enterprise zet een eigenaar het aan. De openbare Explore-pagina is niet beschikbaar in de EU en het VK.",
+   "use": "Deel een hulpmiddel dat voor je team werkt met het bedrijf, dan hoeft niemand het opnieuw te laten bouwen; controleer wel eerst welke gegevens erin zitten.",
+   "src": {
+    "label": "Anthropic: Explore is now in beta",
+    "url": "https://claude.com/changelog/explore-is-now-in-beta"
+   }
+  },
+  {
+   "id": "2026-12-10-microsoft-365-schrijven",
+   "date": "2026-12-10",
+   "title": "Claude mag in Microsoft 365 ook schrijven, na jouw akkoord",
+   "visual": {
+    "type": "compare",
+    "title": "Drie standen per schrijfactie",
+    "a": {
+     "t": "Claude vraagt of doet niets",
+     "items": [
+      "Always ask: eerst jouw akkoord",
+      "Blocked: gebeurt nooit"
+     ]
+    },
+    "b": {
+     "t": "Claude vraagt niets meer",
+     "items": [
+      "Always allow: zonder akkoord",
+      "Kan ook gelden bij geplande taken"
+     ]
+    }
+   },
+   "simple": "Claude kon in Microsoft 365 vooral meelezen: mails, agenda, documenten. Nu gaan ook de acties aan waarmee Claude iets verandert. Claude vraagt daarbij eerst of het mag, zoals een assistent die een brief klaarlegt en wacht op je handtekening. Wil je dat niet, dan zet een beheerder zo'n actie op slot.",
+   "tech": "Vanaf 9 december gaan de schrijf-tools van de Microsoft 365-connector stapsgewijs aan met de instelling Always ask. Het geldt voor Team- en Enterprise-organisaties die de connector voor 9 november toevoegden, en alleen voor tools die geen beheerder heeft geblokkeerd. Eerder opgeslagen instellingen blijven staan: wat op Blocked stond, blijft geblokkeerd. Beheerders bekijken en blokkeren de tools onder Connectors in de beheerinstellingen. Let op: als een beheerder daar opslaat, gaan eerdere keuzes van leden voor Always allow meteen gelden, en dan vraagt Claude bij die acties niet meer om bevestiging. Welke schrijfacties het precies zijn, noemt de aankondiging niet.",
+   "use": "Werk je met Microsoft 365 op een Team-plan, loop dan vandaag de lijst met schrijfacties na en blokkeer wat Claude nooit zelf mag doen.",
+   "src": {
+    "label": "Anthropic: Microsoft 365 connector write tools turning on by default",
+    "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+   }
+  },
+  {
    "id": "2026-12-09-versleuteling",
    "date": "2026-12-09",
    "title": "Claude helpt niet meer bij het kraken van versleuteling",
@@ -90,6 +152,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-10",
+   "q": "Als een AI bij elke stap om toestemming vraagt, wie beslist er dan nog?",
+   "insight": [
+    "Toestemming vragen voelt als de veilige keuze. Maar een vraag heeft alleen waarde als hij zeldzaam is. Wie twintig keer per dag op akkoord tikt, leest de eenentwintigste keer niet meer wat er staat. Dan is de knop geen besluit meer maar een gewoonte, en ligt de verantwoordelijkheid bij iemand die niet heeft gekeken.",
+    "Ik denk daarom dat toezicht op AI verschuift van akkoord per stap naar afspraken vooraf en controle achteraf: duidelijke grenzen over wat nooit mag, en een logboek dat je kunt nalopen. Zo sturen we ook mensen aan die we vertrouwen. Onzeker is of we dat nalopen ook echt gaan doen, of dat het de volgende gewoonte wordt die niemand volhoudt."
+   ],
+   "you": "Voor jou: welke drie handelingen in je bedrijf mag een AI nooit zonder jou doen, en staat dat ergens vast?"
+  },
   {
    "date": "2026-12-09",
    "q": "Wie beslist welke ontdekkingen een AI mag doen?",
