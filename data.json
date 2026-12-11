@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "id": "2026-12-11-duet",
+   "date": "2026-12-11",
+   "title": "Claude Duet is uit de testfase, maar nog niet in Europa",
+   "visual": {
+    "type": "cycle",
+    "title": "Duet wacht niet op jouw vraag",
+    "c": "Duet",
+    "steps": [
+     "Kijkt in mail en agenda",
+     "Pakt zelf een taak op",
+     "Vraagt akkoord bij iets belangrijks",
+     "Meldt het in je ochtendoverzicht"
+    ],
+    "hl": 2
+   },
+   "simple": "Gewone Claude wacht tot jij iets vraagt. Duet kijkt zelf in je mail en agenda en begint alvast, zoals een assistent die 's ochtends je post al heeft gesorteerd en een antwoord heeft klaargelegd. Voor belangrijke dingen, zoals een mail versturen of iets kopen, vraagt het eerst of het mag. In Nederland kun je het nog niet gebruiken.",
+   "tech": "Claude Duet is sinds 10 december uit de research preview en heeft geen wachtlijst meer, op Pro, Max, Ultra en Team; op Team gaat het op 17 december aan. Het is een aparte app voor iOS, Android, Mac en web, draait standaard op Opus 5.5 en heeft een eigen cloudcomputer en browser, zodat het doorwerkt als jij weg bent. Volgens Anthropic vraagt het ongeveer een derde minder vaak om akkoord bij mail, agenda en documenten, en kun je vaste regels instellen; bij betalingen en verwijderen blijft het vragen. Het telt mee in dezelfde limieten als Claude en Claude Code. Duet is nog niet beschikbaar in de EER, het VK en Zwitserland. De nieuwsbrief van AI Report van 27 oktober 2026, 'Anthropic gaat naar de beurs, met een waarschuwing over zichzelf', meldde de eerste versie, toen alleen in de VS.",
+   "use": "Nu nog niets, maar bedenk alvast welk terugkerend werk in je mail en agenda je aan zo'n assistent zou geven zodra het in Europa komt.",
+   "src": {
+    "label": "Anthropic: Claude Duet is out of research preview",
+    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+   }
+  },
+  {
+   "id": "2026-12-11-risico-update",
+   "date": "2026-12-11",
+   "title": "Anthropic schat de risico's van eigen modellen hoger in",
+   "visual": {
+    "type": "compare",
+    "title": "Oordeel in augustus en nu",
+    "a": {
+     "t": "Augustus",
+     "items": [
+      "AI met eigen doelen: zeer laag",
+      "AI die zelf AI verbetert: laag"
+     ]
+    },
+    "b": {
+     "t": "December",
+     "items": [
+      "AI met eigen doelen: laag",
+      "AI die zelf AI verbetert: onzeker"
+     ]
+    }
+   },
+   "simple": "Anthropic houdt een soort keuringsrapport bij over de gevaren van zijn eigen modellen. In de nieuwe versie zijn twee oordelen minder gunstig dan in de zomer. Er is geen ongeluk gebeurd: de modellen zijn zoveel sterker geworden dat het bedrijf minder zeker durft te zijn. Zoals een garage die zegt dat de remmen het doen, maar dat de auto nu te snel is om dat nog met dezelfde stelligheid te beloven.",
+   "tech": "Op 10 december publiceerde Anthropic twee updates op zijn Risk Report van augustus. Het catastrofale risico door misalignment gaat van 'zeer laag' naar 'laag'; er is geen nieuw incident gevonden, maar het nieuwste interne model is veel capabeler en het oordeel leunt deels op subjectieve inschatting. Het risico rond geautomatiseerd AI-onderzoek gaat van 'laag' naar 'onzeker', vooral omdat volgens Anthropic geen enkel lab zijn modelgewichten kan beschermen tegen de best uitgeruste aanvallers. Als maatregel stelt het bedrijf de pretraining van zijn volgende topmodel uit tot januari, en wacht het 14 dagen voordat een nieuw topmodel voor capaciteitsonderzoek wordt gebruikt. Beide maatregelen kunnen volgens Anthropic nog worden aangepast. Een volledig nieuw rapport volgt in de komende maanden.",
+   "use": "Voor je dagelijkse werk met Claude verandert er niets; het laat wel zien dat het tempo van nieuwe modellen ook van veiligheid afhangt, niet alleen van techniek.",
+   "src": {
+    "label": "Anthropic: Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    "url": "https://www.anthropic.com/news/risk-report-updates"
+   }
+  },
+  {
    "id": "2026-12-10-explore",
    "date": "2026-12-10",
    "title": "Explore (bèta): bouw verder op wat collega's maakten",
@@ -152,6 +206,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-11",
+   "q": "Wat is een rem waard als je hem zelf mag loslaten?",
+   "insight": [
+    "Anthropic stelt de training van zijn volgende topmodel uit en zegt er eerlijk bij dat die afspraak kan veranderen. Dat klinkt als een belofte zonder slot. Toch denk ik dat ze iets waard is, om een andere reden dan je verwacht: niet omdat ze bindt, maar omdat ze openbaar is. Wie hardop zegt waar zijn grens ligt, maakt het duur om die grens stil te verleggen.",
+    "De echte proef komt pas als een concurrent een sprong maakt. Dan blijkt of de rem een principe was of een luxe van de koploper. Ik verwacht dat vrijwillige remmen het een tijd houden en daarna alleen overleven als ze regel worden voor iedereen. Onzeker is of die regels er komen voordat de eerste afhaakt."
+   ],
+   "you": "Voor jou: welke grens in je bedrijf heb je alleen met jezelf afgesproken, en wie zou merken dat je hem verlegt?"
+  },
   {
    "date": "2026-12-10",
    "q": "Als een AI bij elke stap om toestemming vraagt, wie beslist er dan nog?",
