@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "id": "2026-12-12-dispatch-gestopt",
+   "date": "2026-12-12",
+   "title": "Dispatch in Cowork is gestopt: taken lopen nu in de cloud",
+   "visual": {
+    "type": "compare",
+    "title": "Waar draait je taak?",
+    "a": {
+     "t": "Dispatch (gestopt)",
+     "items": [
+      "Taak draait op je eigen computer",
+      "Computer moet aan staan",
+      "Berichten werken niet meer"
+     ]
+    },
+    "b": {
+     "t": "Cowork in de cloud",
+     "items": [
+      "Taak draait bij Anthropic",
+      "Laptop mag dicht",
+      "Starten en volgen vanaf telefoon"
+     ]
+    }
+   },
+   "simple": "Met Dispatch kon je vanaf je telefoon een klus doorgeven aan Claude op je computer thuis. Die computer moest dan wel aan staan. Dat is nu niet meer nodig, want Cowork kan het werk in de cloud doen, en daarom stopt Dispatch. Zoals een wasserette die je was nu ophaalt: je eigen wasmachine hoeft er niet meer voor te draaien.",
+   "tech": "Anthropic heeft Dispatch in Claude Cowork op 11 december uitgefaseerd, voor iedereen. Dispatch-berichten werken niet meer en geplande Dispatch-taken draaien niet meer op je computer. De vervanger is Cowork in de cloud, of Projecten (bèta) op plannen die daarvoor in aanmerking komen; beide start en volg je vanaf web, desktop en mobiel. Geheugen en chats van Dispatch verhuizen niet vanzelf. Je kunt ze downloaden via Settings, Desktop app, op de computer waar je Dispatch gebruikte, en op Pro, Max en Ultra ook kopiëren naar een privéproject. Die opties blijven minstens 30 dagen na de aankondiging beschikbaar.",
+   "use": "Gebruikte je Dispatch, haal dan deze maand je geheugen en taken op en zet terugkerende taken opnieuw op in Cowork of een Project.",
+   "src": {
+    "label": "Anthropic: Dispatch in Claude Cowork is now retired",
+    "url": "https://claude.com/changelog/dispatch-is-now-retired"
+   }
+  },
+  {
+   "id": "2026-12-12-statuspagina",
+   "date": "2026-12-12",
+   "title": "Statuspagina meet nu wat gebruikers echt merken",
+   "visual": {
+    "type": "flow",
+    "title": "Zo wordt beschikbaarheid nu geteld",
+    "steps": [
+     {
+      "t": "Elke 5 minuten",
+      "s": "alle verzoeken aan Claude"
+     },
+     {
+      "t": "Gelukt of mislukt?",
+      "s": "serverfouten tellen als mislukt"
+     },
+     {
+      "t": "Aandeel gelukt",
+      "s": "per onderdeel apart",
+      "hl": true
+     }
+    ]
+   },
+   "simple": "Op de statuspagina zie je of Claude het doet. Tot nu toe telde die pagina alleen storingen die Anthropic zelf had gemeld. Nu telt hij hoeveel vragen aan Claude echt zijn gelukt. Zoals een bakker die niet meer zegt 'we waren open', maar telt hoeveel klanten met brood de deur uit gingen.",
+   "tech": "Sinds 11 december berekent status.claude.com de uptime uit het aandeel geslaagde verzoeken per venster van vijf minuten, in plaats van uit gemelde incidenten. Serverfouten tellen als mislukt, ook 529 (overbelast); fouten aan de kant van de gebruiker, zoals 429 bij een bereikte limiet, tellen niet mee. De cijfers staan apart voor elke modelklasse in de API, voor claude.ai en voor Claude Code. De oude telling op basis van incidenten blijft ook zichtbaar. De cijfers per dag en per maand zijn te downloaden, en de afspraken in service level agreements veranderen niet.",
+   "use": "Reageert Claude traag of niet, kijk dan eerst op status.claude.com voordat je in je eigen opzet gaat zoeken.",
+   "src": {
+    "label": "Anthropic: Claude status page uptime now measured by successful requests",
+    "url": "https://claude.com/changelog/status-page-uptime-from-requests"
+   }
+  },
+  {
    "id": "2026-12-11-duet",
    "date": "2026-12-11",
    "title": "Claude Duet is uit de testfase, maar nog niet in Europa",
@@ -206,6 +269,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-12",
+   "q": "Kun je een AI geloven op wat hij over zichzelf vertelt?",
+   "insight": [
+    "Een statuspagina die alleen eigen meldingen telt, vertelt wat de maker heeft opgemerkt. Een pagina die geslaagde verzoeken telt, vertelt wat er gebeurde. Dat verschil is groter dan het lijkt, en het geldt ook voor de modellen zelf. Als Claude uitlegt waarom het iets deed, krijg je een verhaal dat past bij het antwoord. Of dat verhaal ook de werkelijke oorzaak is, weet het model niet zeker, en jij ook niet.",
+    "Mijn standpunt: vertrouwen in AI hoort te rusten op gedrag dat je kunt natellen, niet op uitleg die goed klinkt. Hoe welsprekender de systemen worden, hoe verleidelijker het is om de uitleg voor het bewijs aan te zien. Onzeker blijft of gedrag in een test iets zegt over gedrag daarbuiten. Maar een telling die je kunt controleren is een beter begin dan een overtuigend verhaal."
+   ],
+   "you": "Voor jou: bij welk AI-resultaat in je bedrijf vertrouw je op de uitleg, terwijl je de uitkomst zou kunnen natellen?"
+  },
   {
    "date": "2026-12-11",
    "q": "Wat is een rem waard als je hem zelf mag loslaten?",
