@@ -270,6 +270,15 @@
  ],
  "thoughts": [
   {
+   "date": "2026-12-13",
+   "q": "Als iedereen dezelfde assistent raadpleegt, gaan we dan hetzelfde denken?",
+   "insight": [
+    "Een taalmodel geeft het antwoord dat het best past bij alles wat het gelezen heeft. Dat is zijn kracht, en ook zijn richting: het trekt naar het midden. Vragen een miljoen mensen om een plan, een tekst of een mening, dan krijgen ze varianten van hetzelfde verstandige gemiddelde. Per persoon is dat een verbetering. Opgeteld kan het een verarming zijn, omdat de rare, eigenzinnige ideeën minder vaak worden opgeschreven.",
+    "Ik denk dat dit een echt effect is, maar geen noodlot. Het model volgt wat je erin stopt. Wie eigen ervaring, eigen cijfers en een afwijkende overtuiging meegeeft, krijgt iets terug dat niemand anders krijgt. Onzeker is welke kracht wint: het gemak van het gemiddelde, of de toegang tot ideeën die mensen zonder AI nooit hadden gevonden."
+   ],
+   "you": "Voor jou: wat weet of vind jij over je vak dat niet op internet staat, en geef je dat mee als je Claude iets vraagt?"
+  },
+  {
    "date": "2026-12-12",
    "q": "Kun je een AI geloven op wat hij over zichzelf vertelt?",
    "insight": [
