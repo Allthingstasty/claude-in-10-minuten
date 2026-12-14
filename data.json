@@ -1,6 +1,37 @@
 {
  "news": [
   {
+   "id": "2026-12-14-vscode-terminal",
+   "date": "2026-12-14",
+   "title": "Claude in VS Code leest zelf de foutmelding",
+   "visual": {
+    "type": "chat",
+    "title": "Geen foutmelding meer plakken",
+    "msgs": [
+     {
+      "who": "jij",
+      "t": "Waarom mislukte mijn build?"
+     },
+     {
+      "who": "claude",
+      "t": "Ik lees de laatste opdrachten in je terminal en zie welke bestanden open staan.",
+      "hl": true
+     },
+     {
+      "who": "claude",
+      "t": "De fout zit in regel 12 van het openstaande bestand."
+     }
+    ]
+   },
+   "simple": "Als er bij het bouwen van een app iets misging, moest je de foutmelding zelf kopiëren en aan Claude laten zien. Nu kan Claude in het programmeerprogramma VS Code zelf meekijken naar wat er net gebeurde. Zoals een monteur die niet meer vraagt welk lampje brandde, maar zelf op het dashboard kijkt.",
+   "tech": "Sinds 13 december kan Claude in de VS Code-extensie de recente opdrachten in de geïntegreerde terminal lezen, inclusief de uitvoer, en zien welke bestanden in tabbladen open staan. Je vraagt in het chatpaneel bijvoorbeeld waarom je build mislukte, zonder de fout te plakken. In de standen Auto, Plan en Bypass permissions vraagt Claude niet altijd eerst toestemming; in Manual en Accept edits wel. Met permission rules kun je goedkeuring per keer afdwingen of de toegang tot terminal, tabbladen of beide uitzetten. Het werkt niet in elke opzet, bijvoorbeeld niet via externe aanbieders of als telemetrie uit staat. Hoeveel terminalgeschiedenis Claude kan lezen, noemt de aankondiging niet.",
+   "use": "Laat je Claude in VS Code bouwen, vraag dan gewoon wat er misging; staan er wachtwoorden of sleutels in je terminal, zet de toegang dan uit of op vragen.",
+   "src": {
+    "label": "Anthropic: Ask about your VS Code terminal",
+    "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+   }
+  },
+  {
    "id": "2026-12-12-dispatch-gestopt",
    "date": "2026-12-12",
    "title": "Dispatch in Cowork is gestopt: taken lopen nu in de cloud",
@@ -269,6 +300,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-14",
+   "q": "Als je niets meer hoeft uit te leggen, begrijp je het dan zelf nog?",
+   "insight": [
+    "Assistenten zien steeds meer zonder dat je het vertelt: je scherm, je bestanden, de foutmelding van daarnet. Dat scheelt werk. Maar uitleggen was nooit alleen informatie overdragen. Wie een probleem moet verwoorden, ontdekt vaak halverwege wat het probleem eigenlijk is. Die stap vervalt als de assistent al meekijkt.",
+    "Mijn standpunt: gemak dat het verwoorden overslaat is prima voor routine en riskant voor alles wat je zelf moet blijven snappen. Het gevaar is niet dat de AI het fout doet, maar dat jij niet meer kunt zeggen wat je wilde. Onzeker is of dat erg is. Misschien verschuift begrijpen gewoon naar een hoger niveau, zoals het deed toen we stopten met hoofdrekenen."
+   ],
+   "you": "Voor jou: welk probleem in je bedrijf kun je in twee zinnen uitleggen, en bij welk merk je dat het niet lukt?"
+  },
   {
    "date": "2026-12-13",
    "q": "Als iedereen dezelfde assistent raadpleegt, gaan we dan hetzelfde denken?",
