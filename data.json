@@ -1,6 +1,98 @@
 {
  "news": [
   {
+   "id": "2026-12-15-design-in-claude",
+   "date": "2026-12-15",
+   "title": "Claude Design zit nu in Claude zelf",
+   "visual": {
+    "type": "compare",
+    "title": "Waar maak je een ontwerp?",
+    "a": {
+     "t": "Tot 14 december",
+     "items": [
+      "Aparte site claude.ai/design",
+      "Idee eerst overtypen",
+      "Eigen chats en opmerkingen"
+     ]
+    },
+    "b": {
+     "t": "Nu",
+     "items": [
+      "In elke chat",
+      "In Claude Code",
+      "Vanaf de Artifacts-pagina"
+     ]
+    }
+   },
+   "simple": "Voor een ontwerp, zoals een presentatie of een schets van een app, moest je naar een aparte website. Dat hoeft niet meer: je vraagt het in hetzelfde gesprek waarin je het idee bedacht. Zoals een timmerman die zijn tekentafel voortaan in de werkplaats heeft staan in plaats van in een ander gebouw. De oude website is dicht.",
+   "tech": "Sinds 14 december draait Claude Design binnen Claude. Je start een ontwerp in een chat, in Claude Code of vanaf de Artifacts-pagina, en nieuwe ontwerpen openen op een volledig canvas. Het is beschikbaar op Free, Pro, Max, Ultra, Team en Enterprise. De losse site claude.ai/design is gesloten en verwijst nu naar Claude. Projecten van de oude site kun je verplaatsen of downloaden voordat ze worden verwijderd; het Help Center legt uit hoe. Chats en opmerkingen van de oude site gaan niet mee en zijn niet meer te lezen.",
+   "use": "Heb je ontwerpen op de oude site staan, zet ze dan nu over; nieuwe ontwerpen vraag je voortaan gewoon in je gesprek met Claude.",
+   "src": {
+    "label": "Anthropic: Claude Design is now built into Claude",
+    "url": "https://claude.com/changelog/claude-design-built-into-claude"
+   }
+  },
+  {
+   "id": "2026-12-15-widget",
+   "date": "2026-12-15",
+   "title": "Vraag Claude om een widget op je beginscherm (bèta)",
+   "visual": {
+    "type": "flow",
+    "title": "Van vraag naar beginscherm",
+    "steps": [
+     {
+      "t": "Vraag het in een chat",
+      "s": "in de Claude-app op je telefoon"
+     },
+     {
+      "t": "Geef toegang",
+      "s": "tot een koppeling of websites"
+     },
+     {
+      "t": "Widget op je beginscherm",
+      "s": "werkt ook als de app dicht is",
+      "hl": true
+     }
+    ]
+   },
+   "simple": "Een widget is zo'n blokje op het beginscherm van je telefoon, zoals het weer of je agenda. Die kun je nu door Claude laten maken, precies voor wat jij wilt zien. Je vraagt het in een gesprek en zet het blokje daarna op je scherm. Zoals een briefje op de koelkast dat zichzelf bijwerkt.",
+   "tech": "Sinds 14 december kun je in de Claude-apps voor iPhone, iPad en Android in een chat om een persoonlijke Home Screen-widget vragen. Het is een bèta op Pro, Max en Ultra en vraagt iOS 26.4 of Android 12 of nieuwer; werk eerst de app bij. Na jouw toestemming kan de widget een connector of websites gebruiken en Claude iets vragen, ook als de app gesloten is. Vragen die de widget aan Claude stelt tellen mee voor je gebruikslimiet, en daarna voor credits als die aan staan. In welke landen het werkt en hoeveel widgets je mag maken, noemt de aankondiging niet.",
+   "use": "Bedenk één getal of lijstje dat je elke ochtend wilt zien, bijvoorbeeld je afspraken van vandaag, en laat Claude daar een widget van maken.",
+   "src": {
+    "label": "Anthropic: Ask Claude for a Home Screen widget",
+    "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+   }
+  },
+  {
+   "id": "2026-12-15-chats-naar-project",
+   "date": "2026-12-15",
+   "title": "Losse chats kun je nu in een project zetten (bèta)",
+   "visual": {
+    "type": "flow",
+    "title": "Een chat verhuizen",
+    "steps": [
+     {
+      "t": "Open het menu van de chat"
+     },
+     {
+      "t": "Kies Move to project"
+     },
+     {
+      "t": "Kies je project",
+      "s": "kan niet ongedaan worden",
+      "hl": true
+     }
+    ]
+   },
+   "simple": "Soms begin je een gesprek met Claude dat achteraf bij een groter onderwerp hoort. Tot nu toe bleef zo'n gesprek los staan. Nu kun je het in het juiste project zetten, zoals je een los papier alsnog in de goede map stopt. Let op: terugzetten kan niet.",
+   "tech": "Sinds 14 december kun je eigen chats verplaatsen naar je eigen privéprojecten. Je kiest in het optiemenu van de chat Move to project en daarna het project. Het is een bèta op Pro, Max en Ultra en hoort bij de nieuwe versie van Projecten. Verplaatsen kan niet ongedaan worden gemaakt. Wat er met geheugen en bestanden van de chat gebeurt en op welke apparaten het werkt, noemt de aankondiging niet.",
+   "use": "Ruim je losse chats op door ze bij het project te zetten waar ze horen, zodat de context op één plek staat.",
+   "src": {
+    "label": "Anthropic: Move chats into projects",
+    "url": "https://claude.com/changelog/move-chats-into-projects"
+   }
+  },
+  {
    "id": "2026-12-14-vscode-terminal",
    "date": "2026-12-14",
    "title": "Claude in VS Code leest zelf de foutmelding",
@@ -300,6 +392,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-15",
+   "q": "Als ieder zijn eigen gereedschap laat maken, wat delen we dan nog?",
+   "insight": [
+    "Een widget op maat, een ontwerp uit een gesprek: software wordt iets wat je bestelt voor één persoon en één doel. Dat is winst. Maar gedeeld gereedschap was meer dan gereedschap. Omdat iedereen dezelfde spreadsheet en dezelfde agenda gebruikte, spraken we ook dezelfde taal over werk. Wie zijn eigen hulpmiddel bouwt, bouwt ook zijn eigen begrippen.",
+    "Ik denk dat de waarde daarom verschuift van de app naar de afspraak eronder: welke gegevens, in welke vorm, met welke betekenis. De schil mag voor iedereen anders zijn, zolang de kern gedeeld is. Onzeker is of organisaties die discipline opbrengen. Het is veel leuker om een eigen scherm te laten maken dan om het eens te worden over wat een klant precies is."
+   ],
+   "you": "Voor jou: over welke drie begrippen moet iedereen in je bedrijf het eens zijn, welk hulpmiddel ze ook gebruiken?"
+  },
   {
    "date": "2026-12-14",
    "q": "Als je niets meer hoeft uit te leggen, begrijp je het dan zelf nog?",
