@@ -1,6 +1,95 @@
 {
  "news": [
   {
+   "id": "2026-12-16-praten-met-claude-code",
+   "date": "2026-12-16",
+   "title": "Praten met Claude Code in plaats van typen (bèta)",
+   "visual": {
+    "type": "cycle",
+    "title": "Een gesproken werksessie",
+    "c": "Stem",
+    "steps": [
+     "Jij zegt wat je wilt",
+     "Claude voert het uit",
+     "Claude vertelt wat het deed",
+     "Jij stuurt bij"
+    ],
+    "hl": 1
+   },
+   "simple": "Claude Code is de plek waar Claude voor je bouwt en programmeert. Daar kun je nu gewoon tegen praten. Je zegt wat er moet gebeuren, Claude doet het en vertelt hardop wat het heeft gedaan. Zoals overleggen met een aannemer op de bouwplaats in plaats van briefjes heen en weer sturen.",
+   "tech": "Sinds 15 december kun je in Claude Code op web en desktop een gesproken gesprek voeren via Talk to Claude in een sessie. Claude houdt het gesprek gaande, voert uit wat je vraagt en rapporteert terug. Het werkt in sessies in de cloud en in lokale sessies. Het is een bèta op Pro, Max, Ultra en Team. Welke talen worden ondersteund en of er aparte limieten gelden, noemt de aankondiging niet.",
+   "use": "Probeer een bouwsessie eens pratend: hardop zeggen wat je wilt dwingt je om het doel helder te maken, en je houdt je handen vrij.",
+   "src": {
+    "label": "Anthropic: Voice conversations in Claude Code",
+    "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+   }
+  },
+  {
+   "id": "2026-12-16-misbruik-werving",
+   "date": "2026-12-16",
+   "title": "Anthropic stopt wervingsnetwerk dat Claude misbruikte",
+   "visual": {
+    "type": "compare",
+    "title": "Wat Claude deed en weigerde",
+    "a": {
+     "t": "Deed, ongemerkt",
+     "items": [
+      "Klantsysteem en visum-app bouwen",
+      "Wervingsteksten in drie talen",
+      "Reisroutes en overzichten"
+     ]
+    },
+    "b": {
+     "t": "Weigerde",
+     "items": [
+      "Bankafschrift vervalsen",
+      "Garantiebrieven namaken",
+      "Militaire inhoud in reclame"
+     ]
+    }
+   },
+   "simple": "Een bedrijf in Moskou lokte werkzoekenden uit arme landen met mooie banen, terwijl ze in het Russische leger terecht moesten komen. Het gebruikte Claude voor gewoon kantoorwerk: een klantsysteem, teksten, planningen. Anthropic ontdekte het en sloot de accounts. Zoals een drukker die merkt dat zijn nette folders voor oplichting worden gebruikt en de klant de deur wijst.",
+   "tech": "Anthropic meldde op 15 december dat het een misleidende wervingsoperatie voor de Russische strijdkrachten heeft verstoord, gerund via een softwarebedrijf in Moskou. De systemen van Anthropic markeerden het eerste account in september; in totaal ging het om minstens 12 accounts en minstens 52 medewerkers. Claude bouwde onder meer een CRM en een visum-app en schreef wervingsteksten in het Engels, Frans en Spaans, maar weigerde documenten te vervalsen. In september kwamen ongeveer 190 mensen in het traject, van wie er minstens 15 in Rusland aankwamen. Anthropic maakte nieuwe detectiemethoden en deelde de kenmerken met overheden, andere platforms en mensenrechtenorganisaties; Meta haalde het netwerk daarna weg. OpenAI bracht een eigen rapport uit.",
+   "use": "Het laat zien dat je gebruik van Claude wordt bewaakt op patronen van misbruik, en dat losse opdrachten er onschuldig uit kunnen zien terwijl het geheel dat niet is.",
+   "src": {
+    "label": "Anthropic: Disrupting the use of Claude in a deceptive recruitment operation for Russia's war in Ukraine",
+    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+   }
+  },
+  {
+   "id": "2026-12-16-onafhankelijke-keurders",
+   "date": "2026-12-16",
+   "title": "Anthropic wil verplichte keurders binnen AI-bedrijven",
+   "visual": {
+    "type": "flow",
+    "title": "Zo zou toezicht van binnenuit werken",
+    "steps": [
+     {
+      "t": "Onafhankelijke keurder",
+      "s": "werkt binnen het AI-bedrijf"
+     },
+     {
+      "t": "Zelfde toegang als eigen veiligheidsteam",
+      "hl": true
+     },
+     {
+      "t": "Openbaar rapport",
+      "s": "bedrijf mag de tekst niet sturen"
+     },
+     {
+      "t": "Overheid kan ingrijpen"
+     }
+    ]
+   },
+   "simple": "AI-bedrijven keuren hun modellen nu vooral zelf. Anthropic stelt voor dat onafhankelijke keurders verplicht binnen die bedrijven meekijken, met dezelfde toegang als het eigen personeel. Zoals een voedselinspecteur die niet alleen het eindproduct proeft, maar in de keuken staat. Het is een voorstel aan wetgevers, nog geen regel.",
+   "tech": "Op 15 december publiceerde Anthropic zeven beleidsprincipes voor wetten die onafhankelijke verificatieorganisaties inbedden bij de grootste AI-ontwikkelaars, en vraagt wetgevers die in 2027 aan te nemen. De keurders richten zich op afgebakende catastrofale risico's, te beginnen met verlies van controle en geautomatiseerd AI-onderzoek. Ze krijgen toegang tot interne modellen, rekenkracht, documenten en medewerkers, en publiceren rapporten zonder redactionele controle van het bedrijf. Hun aanbevelingen zijn niet bindend, maar overheden kunnen op basis ervan boetes of een rechterlijk bevel vragen. Anthropic heeft zelf al een team van de organisatie METR in huis en erkent dat zijn huidige afspraken nog niet precies aan de eigen aanbevelingen voldoen. Open blijft onder meer wie de keurders betaalt en hoe bedrijfsgeheimen beschermd blijven.",
+   "use": "Voor nu verandert er niets aan Claude; volg het als je wilt weten hoe betrouwbaarheid van AI straks wordt aangetoond in plaats van beloofd.",
+   "src": {
+    "label": "Anthropic: Policy principles for embedding independent evaluators in frontier AI companies",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+   }
+  },
+  {
    "id": "2026-12-15-design-in-claude",
    "date": "2026-12-15",
    "title": "Claude Design zit nu in Claude zelf",
@@ -392,6 +481,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-16",
+   "q": "Kan een AI weten waarvoor zijn werk wordt gebruikt?",
+   "insight": [
+    "Een klantsysteem bouwen is onschuldig. Een wervingstekst vertalen ook. Toch deed Claude precies dat werk voor een netwerk dat mensen onder valse voorwendselen naar een oorlog lokte. Het kwaad zat niet in een van de opdrachten, maar in het doel waar ze samen aan bijdroegen. Een model dat per vraag oordeelt, kan dat doel niet zien, hoe zorgvuldig het ook is.",
+    "Mijn standpunt: wie misbruik wil tegenhouden, moet naar patronen over tijd kijken en niet alleen naar losse vragen. Dat heeft een prijs, want hetzelfde meekijken raakt ook iedereen die niets kwaads doet. Ik vind die prijs te verdedigen zolang helder is wat er wordt bekeken en waarom. Onzeker is waar de grens ligt tussen waakzaamheid en wantrouwen, en wie die grens bewaakt."
+   ],
+   "you": "Voor jou: weet jij van je eigen leveranciers en klanten waarvoor jouw werk uiteindelijk wordt gebruikt?"
+  },
   {
    "date": "2026-12-15",
    "q": "Als ieder zijn eigen gereedschap laat maken, wat delen we dan nog?",
