@@ -1,6 +1,93 @@
 {
  "news": [
   {
+   "id": "2026-12-20-sheets",
+   "date": "2026-12-20",
+   "title": "Claude Sheets: een echt rekenblad uit je gesprek",
+   "visual": {
+    "type": "hub",
+    "title": "Wat er in een Claude Sheet zit",
+    "c": "Sheet",
+    "spokes": [
+     "Tabbladen",
+     "Formules",
+     "Koppelingen",
+     "Schuifjes",
+     "Grafieken",
+     "Rondleiding"
+    ]
+   },
+   "simple": "Je kunt Claude nu om een rekenblad vragen, zoals een begroting of een lijst om iets bij te houden. Je krijgt geen plaatje maar een echt werkblad met formules, dat jij en je collega's daarna samen met Claude blijven aanpassen. Zoals een boekhouder die niet alleen de uitkomst geeft, maar het hele kasboek waarin je zelf verder kunt rekenen.",
+   "tech": "Claude Sheets is sinds 17 december algemeen beschikbaar en wordt uitgerold op alle plannen, ook Free. In elke chat vraag je om een tracker, budget of model en krijg je een spreadsheet met tabbladen en formules. Een tabblad kan zich vullen vanuit een connector en met één klik verversen. Met schuifjes test je scenario's en elk getal is terug te volgen naar zijn formule. Er zijn draaitabellen, filterweergaven en rondleidingen door grote sheets. Of je kunt importeren en exporteren naar Excel of Google Sheets, noemt de aankondiging niet.",
+   "use": "Vraag Claude om je begroting of offertecalculatie als sheet met schuifjes, zodat je zelf ziet wat er gebeurt als een prijs of aantal verandert.",
+   "src": {
+    "label": "Anthropic: Claude Sheets is now generally available",
+    "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+   }
+  },
+  {
+   "id": "2026-12-20-bestanden-via-connectors",
+   "date": "2026-12-20",
+   "title": "Claude zet bestanden nu zelf in je gekoppelde apps",
+   "visual": {
+    "type": "flow",
+    "title": "Van Claude naar je eigen opslag",
+    "steps": [
+     {
+      "t": "Claude maakt een bestand",
+      "s": "bijvoorbeeld een presentatie"
+     },
+     {
+      "t": "Claude vraagt of het mag",
+      "s": "de eerste keer per app",
+      "hl": true
+     },
+     {
+      "t": "Bestand staat in je app"
+     }
+    ]
+   },
+   "simple": "Maakte Claude een document voor je, dan moest je het zelf downloaden en ergens neerzetten. Nu kan Claude het rechtstreeks in een gekoppelde app zetten, zoals je online opslag. Andersom kan Claude ook een bestand uit zo'n app ophalen. Zoals een collega die het rapport niet op je bureau legt, maar meteen in de goede map opbergt.",
+   "tech": "Sinds 18 december kan Claude via connectors bestanden naar een gekoppelde app sturen en bestanden opslaan die de app aanbiedt. Het werkt met connectors uit de directory waarvan de maker bestandsondersteuning heeft toegevoegd; welke dat zijn, noemt de aankondiging niet. Op Pro, Max en Ultra staat het aan, op Free werkt het alleen in chats en loopt de uitrol nog, en op Team en Enterprise zet een eigenaar het aan. Het werkt op web, desktop, iOS, Android en in Claude Code, behalve Claude Code op het web. Claude vraagt toestemming voordat het de eerste keer een bestand naar een app stuurt. Een maximale bestandsgrootte wordt niet genoemd.",
+   "use": "Laat Claude een gemaakt document direct in je opslag zetten in plaats van het zelf te downloaden en te uploaden.",
+   "src": {
+    "label": "Anthropic: Transfer files with connectors",
+    "url": "https://claude.com/changelog/files-now-work-with-connectors"
+   }
+  },
+  {
+   "id": "2026-12-20-rem-op-ai-onderzoek",
+   "date": "2026-12-20",
+   "title": "Anthropic remt Claude af bij het bouwen van nieuwe AI",
+   "visual": {
+    "type": "compare",
+    "title": "Waar de rem op zit",
+    "a": {
+     "t": "Geremd of geblokkeerd",
+     "items": [
+      "Taalmodellen van de grond af trainen",
+      "Nieuwe modelarchitecturen",
+      "Het rekenhart van AI-chips versnellen"
+     ]
+    },
+    "b": {
+     "t": "Blijft gewoon werken",
+     "items": [
+      "Apps en websites bouwen",
+      "Financiële modellen",
+      "Aanbevelingen en fraudedetectie"
+     ]
+    }
+   },
+   "simple": "Claude is zo goed in programmeren dat het ook kan helpen om nieuwe, sterkere AI te bouwen. Anthropic wil dat tempo niet zelf opjagen en zet daar bewust een rem op. Voor gewoon werk merk je er niets van. Zoals een autofabrikant die zijn motoren aan iedereen verkoopt, maar de tekeningen voor een nog snellere motor in de kluis houdt.",
+   "tech": "Op 18 december schreef Anthropic dat het sinds Fable 5.2 de training van publieke modellen gericht aanpast, zodat ze op het gebied van LLM-onderzoek niet wezenlijk verder komen dan Opus 5.5. Vanaf het volgende Opus-model wordt werk aan LLM-pretraining bovendien geblokkeerd: data, tokenizers, architecturen, optimizers en schaling. Geblokkeerd werk valt in de apps automatisch terug op een eerder model; in de API kunnen ontwikkelaars daarvoor kiezen. Gewoon programmeerwerk en ander machine learning, zoals financiële modellen, is geen doelwit. Volgens Anthropic scoorde Fable 5.2 met en zonder de aanpassing vrijwel gelijk op eerlijkheid en feitelijke juistheid. Het bedrijf erkent dat blokkades onbedoeld werk kunnen raken en noemt geen cijfer voor hoe vaak.",
+   "use": "Voor het bouwen van je eigen apps verandert er niets; krijg je ooit een melding dat Claude terugvalt op een ouder model, dan weet je nu waar dat vandaan komt.",
+   "src": {
+    "label": "Anthropic: Expanding our safeguards on AI research",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+   }
+  },
+  {
    "id": "2026-12-16-praten-met-claude-code",
    "date": "2026-12-16",
    "title": "Praten met Claude Code in plaats van typen (bèta)",
@@ -481,6 +568,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-20",
+   "q": "Kun je een idee nog tegenhouden als het eenmaal bedacht is?",
+   "insight": [
+    "Een chip kun je tellen, belasten en bij de grens tegenhouden. Een idee niet. Een slimmere manier om een model te trainen past in een paar alinea's en is de wereld rond voordat iemand er iets van vindt. Daarom probeert Anthropic nu niet het idee tegen te houden, maar het bedenken ervan te vertragen. Dat is een nieuw soort grens: niet om wat je mag hebben, maar om wat je mag uitvinden met hulp.",
+    "Ik denk dat dit de enige plek is waar sturen nog kan, en tegelijk de zwakste. Het werkt zolang het bedenken moeilijk is en maar op een paar plekken gebeurt. Wordt het makkelijk, dan helpt geen slot meer. Onzeker is hoe lang dat venster open blijft, en of we de tijd die het oplevert ook echt gebruiken om afspraken te maken."
+   ],
+   "you": "Voor jou: wat in je bedrijf is een idee dat iedereen kan overnemen, en wat is iets tastbaars dat echt van jou blijft?"
+  },
   {
    "date": "2026-12-16",
    "q": "Kan een AI weten waarvoor zijn werk wordt gebruikt?",
