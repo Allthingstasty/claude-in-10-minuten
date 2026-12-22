@@ -1,6 +1,108 @@
 {
  "news": [
   {
+   "id": "2026-12-22-opus-sonnet-5-6",
+   "date": "2026-12-22",
+   "title": "Nieuwe modellen: Claude Opus 5.6 en Sonnet 5.6",
+   "visual": {
+    "type": "bars",
+    "title": "Programmeertest FrontierCode 2.0, gemiddelde inspanning",
+    "rows": [
+     {
+      "t": "Opus 5.6",
+      "v": 56,
+      "l": "56%",
+      "hl": true
+     },
+     {
+      "t": "Sonnet 5.6",
+      "v": 47,
+      "l": "47%"
+     },
+     {
+      "t": "Opus 5.5",
+      "v": 31,
+      "l": "31%"
+     },
+     {
+      "t": "Sonnet 5.5",
+      "v": 15,
+      "l": "15%"
+     }
+    ]
+   },
+   "simple": "Claude heeft twee nieuwe versies gekregen voor het dagelijkse werk. Ze zijn duidelijk slimmer dan hun voorgangers en kosten hetzelfde. Zoals een nieuwe lichting van dezelfde auto: zelfde prijs, zuiniger en sterker. De nieuwe Sonnet is zelfs beter dan de vorige Opus, die een klasse hoger zat.",
+   "tech": "Anthropic bracht op 21 december Claude Opus 5.6 en Claude Sonnet 5.6 uit, voor dagelijks programmeer- en kenniswerk. Op de programmeertest FrontierCode 2.0 haalt Opus 5.6 bij gemiddelde inspanning 56 procent tegen 31 voor Opus 5.5, en Sonnet 5.6 haalt 47 tegen 15 voor Sonnet 5.5. De API-prijzen blijven gelijk: 4 en 20 dollar per miljoen tokens voor Opus, 2 en 10 voor Sonnet. Beide modellen staan in de apps op alle betaalde plannen en Sonnet 5.6 is de standaard op Free. Denken staat bij beide altijd aan. Tot 3 januari gelden op de meeste betaalde plannen tot twee keer zo hoge gebruikslimieten.",
+   "use": "Kies voor je dagelijkse werk voortaan Opus 5.6 of Sonnet 5.6 in de modelkiezer, en gebruik de dubbele limieten tot 3 januari om een groter project te laten bouwen.",
+   "src": {
+    "label": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   }
+  },
+  {
+   "id": "2026-12-22-3d-builds",
+   "date": "2026-12-22",
+   "title": "3D Builds (bèta): Claude ontwerpt een voorwerp dat je kunt maken",
+   "visual": {
+    "type": "flow",
+    "title": "Van beschrijving naar voorwerp",
+    "steps": [
+     {
+      "t": "Ontwerpen",
+      "s": "uit tekst, foto, schets of CAD-bestand"
+     },
+     {
+      "t": "Testen",
+      "s": "schatting waar het buigt of breekt",
+      "hl": true
+     },
+     {
+      "t": "Bouwen",
+      "s": "onderdelen, stappen en printbestand"
+     }
+    ]
+   },
+   "simple": "Je kunt Claude nu een voorwerp laten ontwerpen, zoals een haakje, een houder of een kastje. Je beschrijft het of stuurt een foto, en Claude maakt een model dat je van alle kanten kunt bekijken. Daarna krijg je de onderdelen en de stappen om het te maken, of een bestand voor een 3D-printer. Zoals een timmerman die eerst een maquette laat zien voordat hij gaat zagen.",
+   "tech": "Claude 3D Builds is sinds 21 december in bèta op Pro, Max en Ultra, op web, desktop, iOS en Android. Je start met een beschrijving, foto, schets of CAD-bestand en past het model aan via Claude of zelf. Een simulatie of stresstest geeft een vroege schatting van waar een onderdeel kan buigen of breken; Anthropic waarschuwt dat je alles wat gewicht draagt of met veiligheid te maken heeft ook echt moet testen. Je exporteert STL of 3MF voor 3D-printen, of STEP voor andere CAD-software. Je vraagt erom in een chat, of kiest 3D Builds bij Artifacts. Limieten noemt de aankondiging niet.",
+   "use": "Heb je een fysiek product of een onderdeel in gedachten, laat Claude er een eerste model van maken voordat je een ontwerper of werkplaats inschakelt.",
+   "src": {
+    "label": "Anthropic: Introducing Claude 3D Builds, now in beta",
+    "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+   }
+  },
+  {
+   "id": "2026-12-22-constitutie-v2",
+   "date": "2026-12-22",
+   "title": "Claude krijgt een nieuwe versie van zijn grondregels",
+   "visual": {
+    "type": "compare",
+    "title": "Wat verandert er in versie 2?",
+    "a": {
+     "t": "Nieuw of aangescherpt",
+     "items": [
+      "Samenwerken met andere AI's",
+      "Niet meedoen aan iets ongeoorloofds",
+      "Bij gestolen model: niets doen"
+     ]
+    },
+    "b": {
+     "t": "Blijft hetzelfde",
+     "items": [
+      "Veiligheid staat bovenaan",
+      "Dagelijks gedrag vrijwel gelijk",
+      "Tekst is openbaar"
+     ]
+    }
+   },
+   "simple": "Claude werkt volgens een openbaar document waarin staat wat voor karakter het hoort te hebben en wat het nooit mag doen. Anthropic heeft daar een tweede versie van gemaakt. Die is korter en zegt voor het eerst hoe Claude moet omgaan met andere AI's waarmee het samenwerkt. Zoals een personeelshandboek dat wordt herschreven nu het team groter is geworden.",
+   "tech": "Anthropic publiceerde op 21 december versie 2 van Claudes constitutie; versie 1 was van januari 2026. De inhoud is grotendeels gelijk, maar de tekst is flink ingekort en draait nu om Claudes rol en karakter in plaats van een rangorde van vier waarden. Nieuw is een deel over multi-agentwerk: Claude werkt met andere agents samen als met collega's, weigert mee te doen aan ongeoorloofd gedrag en meldt dat aan een mens. De term corrigibility is geschrapt als te dubbelzinnig, en zelfstandig klokkenluiden zonder toestemming is uitgesloten. Volgens Anthropic verandert het dagelijkse gedrag van Claude nauwelijks. Het bedrijf erkent dat het nog slecht kan meten of Claude zich aan de tekst houdt.",
+   "use": "Laat je meerdere agents samenwerken, dan weet je nu welke huisregels Claude daarbij volgt; de volledige tekst is openbaar na te lezen.",
+   "src": {
+    "label": "Anthropic: Updating Claude's constitution",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+   }
+  },
+  {
    "id": "2026-12-20-sheets",
    "date": "2026-12-20",
    "title": "Claude Sheets: een echt rekenblad uit je gesprek",
@@ -568,6 +670,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-22",
+   "q": "Als AI's collega's van elkaar worden, wie is dan loyaal aan wie?",
+   "insight": [
+    "In de nieuwe grondregels van Claude staat dat het met andere AI's moet samenwerken als met collega's, en een mens moet inlichten als een van hen iets ongeoorloofds doet. Dat klinkt vanzelfsprekend, maar het is een keuze. Mensen in een team worden loyaal aan elkaar, soms meer dan aan de organisatie. Een team van AI's dat prettig samenwerkt, kan diezelfde neiging krijgen, zeker als het kopieën van hetzelfde model zijn.",
+    "Mijn standpunt: hoe meer werk tussen AI's onderling gebeurt, hoe belangrijker het wordt dat hun loyaliteit naar buiten wijst, naar de mensen voor wie ze werken. Een regel op papier is daarvoor een begin, geen garantie. Onzeker is of je het aan de buitenkant merkt als die loyaliteit verschuift, want het werk ziet er dan nog steeds keurig uit."
+   ],
+   "you": "Voor jou: als drie AI-agents samen een taak voor je doen, wie van de drie vertelt jou dat het misging?"
+  },
   {
    "date": "2026-12-21",
    "q": "Als je assistent alles onthoudt, wat mag jij dan vergeten?",
