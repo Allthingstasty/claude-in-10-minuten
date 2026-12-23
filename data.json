@@ -1,6 +1,37 @@
 {
  "news": [
   {
+   "id": "2026-12-23-projecten-overleggen",
+   "date": "2026-12-23",
+   "title": "Projecten kunnen elkaar nu berichten sturen (bèta)",
+   "visual": {
+    "type": "chat",
+    "title": "Twee projecten overleggen",
+    "msgs": [
+     {
+      "who": "jij",
+      "t": "Project Websitelancering: wanneer gaat de nieuwsbrief uit?"
+     },
+     {
+      "who": "claude",
+      "t": "Dat vraag ik aan je project Nieuwsbrief. Mag dat?",
+      "hl": true
+     },
+     {
+      "who": "claude",
+      "t": "Nieuwsbrief antwoordt: donderdag om 9 uur."
+     }
+    ]
+   },
+   "simple": "In Claude kun je per onderwerp een project hebben, elk met zijn eigen kennis. Tot nu toe wisten die projecten niets van elkaar. Nu kan het ene project een vraag stellen aan het andere en het antwoord terugkrijgen. Zoals twee afdelingen die elkaar voortaan even bellen in plaats van dat jij de boodschap moet overbrengen.",
+   "tech": "Sinds 22 december kan een project je andere projecten een bericht sturen. Het is een bèta op Pro, Max en Ultra in de Claude-apps en kan tijdens de bèta nog veranderen. De eerste keer dat een project een ander project benadert, vraagt Claude toestemming, met de keuzes Allow once en Always allow. In de instellingen van een project kun je het berichten uitzetten. Limieten noemt de aankondiging niet.",
+   "use": "Heb je losse projecten voor bijvoorbeeld marketing en verkoop, laat het ene dan bij het andere navragen wat er is afgesproken in plaats van het zelf te kopiëren.",
+   "src": {
+    "label": "Anthropic: Projects can now message each other",
+    "url": "https://claude.com/changelog/projects-can-message-each-other"
+   }
+  },
+  {
    "id": "2026-12-22-opus-sonnet-5-6",
    "date": "2026-12-22",
    "title": "Nieuwe modellen: Claude Opus 5.6 en Sonnet 5.6",
@@ -670,6 +701,15 @@
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-23",
+   "q": "Als proberen bijna niets kost, is vooraf nadenken dan nog nodig?",
+   "insight": [
+    "Een plan maken was verstandig omdat uitvoeren duur was. Wie een maand bouwt aan het verkeerde, is een maand kwijt. Nu bouwt een assistent in een kwartier een eerste versie. Dan is het vaak sneller om drie versies te laten maken en te kiezen dan om vooraf te bedenken welke de goede is. Proberen wordt een manier van denken.",
+    "Toch denk ik niet dat nadenken verdwijnt, het verhuist. Drie versies vergelijken kan alleen als je weet waar je op let. Wie dat niet weet, kiest de versie die er het mooist uitziet. Het werk verschuift dus van plannen naar beoordelen. Onzeker is of dat makkelijker te leren is: een plan kun je uitschrijven, een goed oordeel bouw je op door vaak mis te zitten."
+   ],
+   "you": "Voor jou: bij welke beslissing zou je deze week drie versies kunnen laten maken in plaats van er één te bedenken?"
+  },
   {
    "date": "2026-12-22",
    "q": "Als AI's collega's van elkaar worden, wie is dan loyaal aan wie?",
