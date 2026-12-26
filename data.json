@@ -702,6 +702,15 @@
  ],
  "thoughts": [
   {
+   "date": "2026-12-26",
+   "q": "Als een AI een open wiskundeprobleem oplost, wie heeft het dan begrepen?",
+   "insight": [
+    "Een bewijs is meer dan een uitkomst. Het is een route die iemand anders kan nalopen, en onderweg leer je waarom iets waar is. Als een model die route vindt en een computer hem controleert, weten we dat de stelling klopt. Maar weten dat iets klopt is niet hetzelfde als het begrijpen. Dat tweede zit in mensenhoofden, en daar is het bij zo'n bewijs nog niet aangekomen.",
+    "Mijn standpunt: we krijgen een groeiende voorraad waarheden die vaststaan en door bijna niemand worden doorgrond. Dat is geen ramp, want we vertrouwen ook op bruggen die we niet zelf kunnen narekenen. Het verschil is dat er bij een brug altijd een ingenieur is die het wel kan. Onzeker is of er genoeg mensen blijven die de moeite nemen om achteraf te begrijpen wat de machine heeft gevonden."
+   ],
+   "you": "Voor jou: welke uitkomst in je bedrijf gebruik je dagelijks zonder dat iemand in huis nog weet hoe die tot stand komt?"
+  },
+  {
    "date": "2026-12-25",
    "q": "Wat is een cadeau nog waard als een machine het heeft gemaakt?",
    "insight": [
