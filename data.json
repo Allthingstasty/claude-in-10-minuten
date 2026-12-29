@@ -702,6 +702,15 @@
  ],
  "thoughts": [
   {
+   "date": "2026-12-29",
+   "q": "Als een AI-assistent namens jou iets toezegt, wie heeft het dan beloofd?",
+   "insight": [
+    "Een belofte bindt omdat er iemand achter staat die erop aangesproken kan worden. Een assistent die zelf afspraken maakt, offertes stuurt of een klant iets toezegt, doet iets wat op beloven lijkt, maar kan er niet voor opdraaien. De toezegging valt dus altijd terug op de mens of het bedrijf dat hem inzette, ook als die de zin nooit gelezen heeft.",
+    "Mijn standpunt: uitbesteden van het werk kan, uitbesteden van de belofte niet. Dat is geen rem op AI, het is een reden om vooraf te bepalen wat een assistent mag toezeggen, zoals je een nieuwe medewerker een mandaat geeft. Onzeker is waar die grens in de praktijk komt te liggen: te krap en de assistent is nutteloos, te ruim en je staat in voor dingen die je niet kent."
+   ],
+   "you": "Voor jou: welke toezegging aan een klant zou je nooit door een assistent laten doen zonder dat je hem zelf gezien hebt?"
+  },
+  {
    "date": "2026-12-28",
    "q": "Waarom zitten voorspellingen over AI er zo vaak naast?",
    "insight": [
