@@ -674,33 +674,18 @@
     "label": "Anthropic: Claude Tag in Slack is now generally available",
     "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
    }
-  },
-  {
-   "id": "2026-12-08-projecten",
-   "date": "2026-12-08",
-   "title": "Projecten (Beta): één chat die het werk verdeelt",
-   "visual": {
-    "type": "hub",
-    "c": "Coördinator",
-    "spokes": [
-     "Thread 1",
-     "Thread 2",
-     "Thread 3",
-     "Geheugen",
-     "Instructies",
-     "Bestanden"
-    ]
-   },
-   "simple": "Een Project was eerst een map met losse chats. Nu heeft elk Project één hoofdchat, de coördinator. Jij vertelt daar wat je wilt, en Claude verdeelt het werk over aparte threads die tegelijk lopen. Net als een projectleider die taken uitzet bij collega's en je laat weten wanneer iets klaar is of op jou wacht.",
-   "tech": "Elke nieuwe thread start met de instructies van het project; cloud-threads gebruiken ook het gedeelde projectgeheugen en werken door als je laptop dicht is. Een overzicht toont welke threads klaar zijn en welke op jou wachten. Projecten draaien op web, desktop en mobiel. Bestaande projecten heten nu 'classic projects' en blijven werken. Op Team-plannen gaat de functie op 9 december standaard aan, op Enterprise zet een eigenaar hem zelf aan. Let op: projecten verbruiken je limiet sneller, omdat elke thread een volledige sessie is.",
-   "use": "Zet één Project op per doel (bijvoorbeeld 'Marketing Q1') en geef het duidelijke instructies; laat Claude daarna zelf het werk opdelen in threads.",
-   "src": {
-    "label": "Anthropic: Claude projects are now in beta on Team and Enterprise plans",
-    "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
-   }
   }
  ],
  "thoughts": [
+  {
+   "date": "2026-12-30",
+   "q": "Als AI het beginnerswerk doet, waar komen dan de experts van morgen vandaan?",
+   "insight": [
+    "Vakmensen worden gemaakt door jaren saai werk: stukken nalopen, notulen maken, de eerste versie schrijven die een ander afkeurt. Juist dat werk kan een assistent nu goed. Wie het uitbesteedt wint vandaag tijd, maar haalt ook de onderste sporten uit de ladder waar de volgende generatie op omhoog klom.",
+    "Mijn standpunt: het beginnerswerk verdwijnt niet, het verandert van vorm. De leerling maakt het stuk niet meer, maar beoordeelt wat de assistent maakte en moet uitleggen waarom het goed of fout is. Dat kan sneller leren dan vroeger, mits iemand met ervaring meekijkt. Onzeker is of beoordelen zonder ooit zelf gemaakt te hebben genoeg is om later echt oordeel te hebben."
+   ],
+   "you": "Voor jou: welk werk laat je een nieuwe medewerker nog zelf doen, alleen omdat hij ervan leert?"
+  },
   {
    "date": "2026-12-29",
    "q": "Als een AI-assistent namens jou iets toezegt, wie heeft het dan beloofd?",
