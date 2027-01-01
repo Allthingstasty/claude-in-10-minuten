@@ -548,71 +548,18 @@
     "label": "Anthropic: Updating the alignment and AI R&D risk assessments from our August Risk Report",
     "url": "https://www.anthropic.com/news/risk-report-updates"
    }
-  },
-  {
-   "id": "2026-12-10-explore",
-   "date": "2026-12-10",
-   "title": "Explore (bèta): bouw verder op wat collega's maakten",
-   "visual": {
-    "type": "flow",
-    "title": "Van gedeeld naar eigen versie",
-    "steps": [
-     {
-      "t": "Collega deelt een artifact",
-      "s": "met het bedrijf"
-     },
-     {
-      "t": "Het staat op Explore"
-     },
-     {
-      "t": "Jij kiest Make your own",
-      "hl": true
-     },
-     {
-      "t": "Privé-kopie om aan te passen"
-     }
-    ]
-   },
-   "simple": "Maakt een collega met Claude een handig rekenhulpje of dashboard, dan hoefde jij dat tot nu toe maar net te weten. Nu is er een gedeelde plank waar die bouwsels bij elkaar staan. Je gebruikt er een zoals het is, of je neemt een eigen kopie en laat Claude die aanpassen. Zoals een receptenmap op kantoor: je kookt het recept na, of je schrijft je eigen variant.",
-   "tech": "Explore is sinds 9 december in bèta op web en desktop, voor Team- en Enterprise-plannen die in aanmerking komen. Op de pagina staan artifacts die collega's met het bedrijf hebben gedeeld en waarbij de instelling Show on Explore aan staat. Met Make your own krijg je een privé-kopie die je met Claude verder bewerkt. Let op: zo'n kopie kan de bestanden en opgeslagen gegevens van het origineel bevatten die de kopieerder mag zien. Op Team staat Explore standaard aan, op Enterprise zet een eigenaar het aan. De openbare Explore-pagina is niet beschikbaar in de EU en het VK.",
-   "use": "Deel een hulpmiddel dat voor je team werkt met het bedrijf, dan hoeft niemand het opnieuw te laten bouwen; controleer wel eerst welke gegevens erin zitten.",
-   "src": {
-    "label": "Anthropic: Explore is now in beta",
-    "url": "https://claude.com/changelog/explore-is-now-in-beta"
-   }
-  },
-  {
-   "id": "2026-12-10-microsoft-365-schrijven",
-   "date": "2026-12-10",
-   "title": "Claude mag in Microsoft 365 ook schrijven, na jouw akkoord",
-   "visual": {
-    "type": "compare",
-    "title": "Drie standen per schrijfactie",
-    "a": {
-     "t": "Claude vraagt of doet niets",
-     "items": [
-      "Always ask: eerst jouw akkoord",
-      "Blocked: gebeurt nooit"
-     ]
-    },
-    "b": {
-     "t": "Claude vraagt niets meer",
-     "items": [
-      "Always allow: zonder akkoord",
-      "Kan ook gelden bij geplande taken"
-     ]
-    }
-   },
-   "simple": "Claude kon in Microsoft 365 vooral meelezen: mails, agenda, documenten. Nu gaan ook de acties aan waarmee Claude iets verandert. Claude vraagt daarbij eerst of het mag, zoals een assistent die een brief klaarlegt en wacht op je handtekening. Wil je dat niet, dan zet een beheerder zo'n actie op slot.",
-   "tech": "Vanaf 9 december gaan de schrijf-tools van de Microsoft 365-connector stapsgewijs aan met de instelling Always ask. Het geldt voor Team- en Enterprise-organisaties die de connector voor 9 november toevoegden, en alleen voor tools die geen beheerder heeft geblokkeerd. Eerder opgeslagen instellingen blijven staan: wat op Blocked stond, blijft geblokkeerd. Beheerders bekijken en blokkeren de tools onder Connectors in de beheerinstellingen. Let op: als een beheerder daar opslaat, gaan eerdere keuzes van leden voor Always allow meteen gelden, en dan vraagt Claude bij die acties niet meer om bevestiging. Welke schrijfacties het precies zijn, noemt de aankondiging niet.",
-   "use": "Werk je met Microsoft 365 op een Team-plan, loop dan vandaag de lijst met schrijfacties na en blokkeer wat Claude nooit zelf mag doen.",
-   "src": {
-    "label": "Anthropic: Microsoft 365 connector write tools turning on by default",
-    "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
-   }
   }
  ],
  "thoughts": [
+  {
+   "date": "2027-01-01",
+   "q": "Wanneer is iets nog jouw werk als een AI het op jouw aanwijzing maakte?",
+   "insight": [
+    "Een architect metselt geen muur en toch noemen we het gebouw van hem. Wat hem de maker maakt is niet de handeling, maar dat hij de keuzes deed en ervoor instaat. Met een assistent verschuift die grens verder: je geeft een richting, krijgt tien versies en kiest er een. Het tikken is weg, het kiezen blijft.",
+    "Mijn standpunt: iets is jouw werk zolang je kunt uitleggen waarom het zo is en niet anders. Wie alleen op de knop drukte en het resultaat doorstuurde, is afzender, geen maker. Dat maakt het werk niet slechter, maar wel anders van eigenaar. Onzeker is hoe lang die toets houdbaar blijft als assistenten ook de keuzes steeds beter maken dan wij."
+   ],
+   "you": "Voor jou: van welk stuk dat dit jaar je naam draagt, wil je elke keuze kunnen uitleggen?"
+  },
   {
    "date": "2026-12-31",
    "q": "Als AI je uren bespaart, waar zijn die uren dan gebleven?",
