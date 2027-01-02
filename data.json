@@ -494,63 +494,18 @@
     "label": "Anthropic: Claude status page uptime now measured by successful requests",
     "url": "https://claude.com/changelog/status-page-uptime-from-requests"
    }
-  },
-  {
-   "id": "2026-12-11-duet",
-   "date": "2026-12-11",
-   "title": "Claude Duet is uit de testfase, maar nog niet in Europa",
-   "visual": {
-    "type": "cycle",
-    "title": "Duet wacht niet op jouw vraag",
-    "c": "Duet",
-    "steps": [
-     "Kijkt in mail en agenda",
-     "Pakt zelf een taak op",
-     "Vraagt akkoord bij iets belangrijks",
-     "Meldt het in je ochtendoverzicht"
-    ],
-    "hl": 2
-   },
-   "simple": "Gewone Claude wacht tot jij iets vraagt. Duet kijkt zelf in je mail en agenda en begint alvast, zoals een assistent die 's ochtends je post al heeft gesorteerd en een antwoord heeft klaargelegd. Voor belangrijke dingen, zoals een mail versturen of iets kopen, vraagt het eerst of het mag. In Nederland kun je het nog niet gebruiken.",
-   "tech": "Claude Duet is sinds 10 december uit de research preview en heeft geen wachtlijst meer, op Pro, Max, Ultra en Team; op Team gaat het op 17 december aan. Het is een aparte app voor iOS, Android, Mac en web, draait standaard op Opus 5.5 en heeft een eigen cloudcomputer en browser, zodat het doorwerkt als jij weg bent. Volgens Anthropic vraagt het ongeveer een derde minder vaak om akkoord bij mail, agenda en documenten, en kun je vaste regels instellen; bij betalingen en verwijderen blijft het vragen. Het telt mee in dezelfde limieten als Claude en Claude Code. Duet is nog niet beschikbaar in de EER, het VK en Zwitserland. De nieuwsbrief van AI Report van 27 oktober 2026, 'Anthropic gaat naar de beurs, met een waarschuwing over zichzelf', meldde de eerste versie, toen alleen in de VS.",
-   "use": "Nu nog niets, maar bedenk alvast welk terugkerend werk in je mail en agenda je aan zo'n assistent zou geven zodra het in Europa komt.",
-   "src": {
-    "label": "Anthropic: Claude Duet is out of research preview",
-    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
-   }
-  },
-  {
-   "id": "2026-12-11-risico-update",
-   "date": "2026-12-11",
-   "title": "Anthropic schat de risico's van eigen modellen hoger in",
-   "visual": {
-    "type": "compare",
-    "title": "Oordeel in augustus en nu",
-    "a": {
-     "t": "Augustus",
-     "items": [
-      "AI met eigen doelen: zeer laag",
-      "AI die zelf AI verbetert: laag"
-     ]
-    },
-    "b": {
-     "t": "December",
-     "items": [
-      "AI met eigen doelen: laag",
-      "AI die zelf AI verbetert: onzeker"
-     ]
-    }
-   },
-   "simple": "Anthropic houdt een soort keuringsrapport bij over de gevaren van zijn eigen modellen. In de nieuwe versie zijn twee oordelen minder gunstig dan in de zomer. Er is geen ongeluk gebeurd: de modellen zijn zoveel sterker geworden dat het bedrijf minder zeker durft te zijn. Zoals een garage die zegt dat de remmen het doen, maar dat de auto nu te snel is om dat nog met dezelfde stelligheid te beloven.",
-   "tech": "Op 10 december publiceerde Anthropic twee updates op zijn Risk Report van augustus. Het catastrofale risico door misalignment gaat van 'zeer laag' naar 'laag'; er is geen nieuw incident gevonden, maar het nieuwste interne model is veel capabeler en het oordeel leunt deels op subjectieve inschatting. Het risico rond geautomatiseerd AI-onderzoek gaat van 'laag' naar 'onzeker', vooral omdat volgens Anthropic geen enkel lab zijn modelgewichten kan beschermen tegen de best uitgeruste aanvallers. Als maatregel stelt het bedrijf de pretraining van zijn volgende topmodel uit tot januari, en wacht het 14 dagen voordat een nieuw topmodel voor capaciteitsonderzoek wordt gebruikt. Beide maatregelen kunnen volgens Anthropic nog worden aangepast. Een volledig nieuw rapport volgt in de komende maanden.",
-   "use": "Voor je dagelijkse werk met Claude verandert er niets; het laat wel zien dat het tempo van nieuwe modellen ook van veiligheid afhangt, niet alleen van techniek.",
-   "src": {
-    "label": "Anthropic: Updating the alignment and AI R&D risk assessments from our August Risk Report",
-    "url": "https://www.anthropic.com/news/risk-report-updates"
-   }
   }
  ],
  "thoughts": [
+  {
+   "date": "2027-01-02",
+   "q": "Wat raken we kwijt als we niemand meer om hulp hoeven te vragen?",
+   "insight": [
+    "Een vraag aan een collega kost iets: je stoort, je toont dat je het niet weet, je staat daarna bij hem in het krijt. Een vraag aan een assistent kost niets. Dat is de winst, en tegelijk het verlies. Veel werkrelaties zijn gebouwd op kleine gunsten over en weer. Wie nooit meer hoeft te vragen, bouwt ook minder op.",
+    "Mijn standpunt: de assistent vervangt het antwoord, niet de band. Voor feiten en eerste versies is dat prima. Voor oordeel, voor wat iemand alleen weet door erbij te zijn geweest, blijft de vraag aan een mens meer waard dan het antwoord zelf. Onzeker is of we dat verschil blijven voelen als de snelle weg altijd open staat en de trage weg steeds ongemakkelijker wordt."
+   ],
+   "you": "Voor jou: welke vraag stelde je vroeger aan iemand uit je netwerk en nu aan een assistent, en wat leverde dat gesprek je toen nog meer op?"
+  },
   {
    "date": "2027-01-01",
    "q": "Wanneer is iets nog jouw werk als een AI het op jouw aanwijzing maakte?",
